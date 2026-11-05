@@ -453,7 +453,7 @@ def main() -> None:
     quotes, DKK prices and estimates are used as written. Kroner use a rate of {rate} kr/€. Prices checked up to {esc(data["checked"])}; treat them as a snapshot.</p>
 
     <div class="totals">
-      <div><div class="big" id="grand">{dkk(grand_total * rate)}</div><div class="muted" id="grand-meta">{eur(grand_total)} · {item_count} lines · before shipping</div></div>
+      <div><div class="big" id="grand">{dkk(grand_total * rate)}</div><div class="muted" id="grand-meta">{eur(grand_total)} · {item_count} lines · before remaining shipping</div></div>
       <div><div class="big" id="remaining">{dkk(grand_total * rate)}</div><div class="muted">still to buy (tick rows as you order)</div></div>
     </div>
     <p class="lede">Includes {dkk(estimate_total * rate)} of estimates (backglass, real mechs, toys). <strong>{unpriced_total} lines are not priced yet</strong> (the Amazon LED parts), so the real total is somewhat higher.</p>
@@ -584,7 +584,7 @@ def main() -> None:
 
         var scope = phase === "all" ? "" : "Phase " + phase + " (" + LABELS[phase] + ") · ";
         document.getElementById("grand").textContent = kr(total);
-        document.getElementById("grand-meta").textContent = scope + eur(total) + " · " + plural(lines) + " · before shipping";
+        document.getElementById("grand-meta").textContent = scope + eur(total) + " · " + plural(lines) + " · before remaining shipping";
         document.getElementById("remaining").textContent = kr(remaining);
       }}
 

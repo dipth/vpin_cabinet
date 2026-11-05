@@ -42,8 +42,8 @@ name = "L'Atelier d'Arnoz"
 country = "France"
 site = "https://shop.arnoz.com/en/"
 vat = 0.20
-shipping = "Tracked Colissimo/Delivengo; cost shown at checkout."
-why = "The Dude's Cab system: controller, button boards, BRAIN, two BUNNY toy boards, La Nettoyeuse filters, addressable-LED devices, flipper leaf switches and the JST cables, all in one order."
+shipping = "First order shipped by Chronopost; the shipping line below is what was paid. Later orders: cost shown at checkout."
+why = "The Dude's Cab system: controller, button boards, BRAIN, two BUNNY toy boards, La Nettoyeuse filters, addressable-LED devices, flipper leaf switches and the JST cables."
 
 [[vendors]]
 id = "pu"
@@ -51,7 +51,7 @@ name = "PU-Parts (Pinball Universe)"
 country = "Germany"
 site = "https://pu-parts.com/"
 vat = 0.19
-shipping = "Ships across Europe; Denmark isn't listed explicitly, so confirm at checkout or with mail@pu-parts.com."
+shipping = "Shipped by DHL as bulky goods; the shipping line below is what was paid."
 why = "Genuine pinball hardware: legs, coin door, shooter, glass, buttons, tilt and switches."
 
 [[vendors]]
@@ -60,7 +60,7 @@ name = "PinballShop.nl"
 country = "Netherlands"
 site = "https://www.pinballshop.nl/"
 vat = 0.21
-shipping = "Ships worldwide (GLS, DPD, DHL, UPS). Long parts cost 12.50 extra by UPS."
+shipping = "Shipped by DPD; the shipping line below is what was paid."
 why = "The playfield glass side channels, out of stock at PU-Parts. Tukkari names this shop as an alternative."
 
 [[vendors]]
@@ -104,7 +104,7 @@ id = "arcadeshoppen"
 name = "Arcadeshoppen"
 country = "Denmark"
 site = "https://www.arcadeshoppen.dk/"
-shipping = "Danish shop; prices in DKK incl. moms."
+shipping = "Danish shop, GLS home delivery; prices in DKK incl. moms, and the shipping line below is what was paid."
 why = "T-molding for the cabinet edges."
 
 [[vendors]]
@@ -120,7 +120,7 @@ id = "flyland"
 name = "Flyland Designs"
 country = "USA"
 site = "https://www.flylanddesigns.com/"
-shipping = "$85 from the US. Like the SSF kit it pays duty, 25 % Danish VAT and a clearance fee on arrival; the price here is a landed estimate."
+shipping = "From the US. The price shown is what was paid, including shipping and taxes."
 why = "Your cabinet decals: the Williams Pinball Mashup wrap, printed in a custom size for the Tukkari cabinet."
 
 [[vendors]]
@@ -211,7 +211,8 @@ used_on = "02–05"
 need = "1"
 buy = 1
 priority = 1
-price = 80.00
+price_asis = 83.3375
+purchased = true
 url = "https://shop.arnoz.com/en/dude-s-cab/156-super-dude-s-cab-v1.html"
 
 [[items]]
@@ -224,7 +225,8 @@ need = "4"
 buy = 4
 priority = 1
 priority_note = "One order of four. The tilt board (BTRA) only carries the tilt bob, so it isn't needed until phase 2."
-price = 2.20
+price_asis = 2.2875
+purchased = true
 url = "https://shop.arnoz.com/en/dude-s-cab/133-button-board.html"
 
 [[items]]
@@ -236,7 +238,8 @@ used_on = "02 (coin door)"
 need = "1"
 buy = 1
 priority = 2
-price = 23.00
+price_asis = 23.9625
+purchased = true
 url = "https://shop.arnoz.com/en/dude-s-cab/50-the-brain-v12.html"
 
 [[items]]
@@ -310,22 +313,9 @@ used_on = "02 (flipper L/R, magna L/R, Fire)"
 need = "5"
 buy = 5
 priority = 1
-price = 6.50
+price_asis = 6.775
+purchased = true
 url = "https://shop.arnoz.com/en/accueil/120-williams-end-of-stroke-switch.html"
-
-[[items]]
-vendor = "arnoz"
-group = "Buttons and plunger"
-name = "3D Support Button — holds the MX Button behind a cabinet flipper button"
-part = "3D Support Button"
-used_on = "02, 04 (4 cabinet flipper/magna buttons)"
-need = "4"
-buy = 4
-priority = 1
-priority_note = "Fit them with the flipper buttons, so the MX Buttons can be added in phase 3 without taking the switches off again."
-price = 2.50
-url = "https://shop.arnoz.com/en/3d/80-74-3d-support-button.html"
-note = "Check it also holds the leaf switch, as the lockbar version does; or print your own."
 
 [[items]]
 vendor = "arnoz"
@@ -336,7 +326,8 @@ used_on = "02 (plunger)"
 need = "1"
 buy = 1
 priority = 2
-price = 16.00
+price_asis = 16.6625
+purchased = true
 url = "https://shop.arnoz.com/en/plunger/44-potar.html"
 
 [[items]]
@@ -348,7 +339,8 @@ used_on = "02 (BTLA left board, BTLB front board), 05 (Dude's Cab → BUNNY 1 �
 need = "4 (routed ~0.5 m)"
 buy = 4
 priority = 1
-price = 5.00
+price_asis = 3.125
+purchased = true
 url = "https://shop.arnoz.com/en/accessoires/129-94-jst-ph-female-female-cable.html"
 note = "Pick the length on the product page."
 
@@ -359,9 +351,10 @@ name = "JST-PH 6-pin female-female cable, 0.75 m"
 part = "JST-PH F-F, 6 pin, 0.75 m"
 used_on = "02 (BTRB right board, The BRAIN ×2)"
 need = "3 (routed 0.5–0.7 m; BRAIN incl. door swing)"
-buy = 3
+buy = 4
 priority = 1
-price = 5.00
+price_asis = 3.65
+purchased = true
 url = "https://shop.arnoz.com/en/accessoires/129-94-jst-ph-female-female-cable.html"
 note = "Pick the length on the product page; the price may differ slightly by length."
 
@@ -372,9 +365,10 @@ name = "JST-PH 6-pin female-female cable, 1 m"
 part = "JST-PH F-F, 6 pin, 1 m"
 used_on = "02 (BTRA tilt board, POTAR)"
 need = "2 (routed ~0.8 m)"
-buy = 2
+buy = 4
 priority = 2
-price = 5.00
+price_asis = 4.1625
+purchased = true
 url = "https://shop.arnoz.com/en/accessoires/129-94-jst-ph-female-female-cable.html"
 note = "Pick the length on the product page; the price may differ slightly by length."
 
@@ -390,6 +384,20 @@ priority = 3
 price = 1.80
 url = "https://shop.arnoz.com/en/accessoires/20-jst-3-pin-plug-male-female.html"
 
+[[items]]
+vendor = "arnoz"
+group = "Shipping"
+name = "Shipping, paid order"
+part = "Chronopost EU"
+used_on = "Delivery"
+need = "1"
+buy = 1
+priority = 1
+price_asis = 20.63
+purchased = true
+url = ""
+note = "€16.50 + 25 % VAT, as invoiced."
+
 # ---------------------------------------------------------------------------
 # PU-Parts
 # ---------------------------------------------------------------------------
@@ -403,7 +411,8 @@ used_on = "Cabinet; 08 (bonding)"
 need = "1 set"
 buy = 1
 priority = 1
-price = 89.25
+price_asis = 93.75
+purchased = true
 url = "https://pu-parts.com/stern-sega-black-legs-set-of-4"
 
 [[items]]
@@ -415,7 +424,8 @@ used_on = "Cabinet; 08 (priority bond point)"
 need = "4"
 buy = 4
 priority = 1
-price = 6.48
+price_asis = 6.8075
+purchased = true
 url = "https://pu-parts.com/williams-bally-new-style-leg-bracket"
 
 [[items]]
@@ -427,7 +437,8 @@ used_on = "Cabinet"
 need = "4"
 buy = 4
 priority = 1
-price = 2.21
+price_asis = 2.3225
+purchased = true
 url = "https://pu-parts.com/heavy-duty-leg-leveler-black"
 
 [[items]]
@@ -439,7 +450,8 @@ used_on = "Cabinet; 08"
 need = "8"
 buy = 8
 priority = 1
-price = 1.12
+price_asis = 1.17625
+purchased = true
 url = "https://pu-parts.com/williams-bally-extended-black-leg-bolt"
 note = "Measure leg → bracket continuity through these (sheet 08)."
 
@@ -452,19 +464,21 @@ used_on = "Cabinet"
 need = "4"
 buy = 4
 priority = 2
-price = 1.30
+price_asis = 1.365
+purchased = true
 url = "https://pu-parts.com/rubber-base-for-leg-levelers"
 
 [[items]]
 vendor = "pu"
 group = "Legs"
-name = "Hidden cabinet leg protectors, set of 4"
+name = "Hidden metal cabinet leg protectors, set of 4 #01-11500"
 part = "Leg protectors"
 used_on = "Cabinet"
 need = "1 set"
 buy = 1
 priority = 3
-price = 10.71
+price_asis = 17.92
+purchased = true
 url = "https://pu-parts.com/hidden-cabinet-leg-protectors-set-of-4"
 
 [[items]]
@@ -477,7 +491,8 @@ need = "1"
 buy = 1
 priority = 1
 priority_note = "Closes the front service opening, so the cats can't climb into the cabinet. Its coin switches and The BRAIN can wait for phase 2."
-price = 139.94
+price_asis = 147.0
+purchased = true
 url = "https://pu-parts.com/data-east-coin-door"
 
 [[items]]
@@ -489,7 +504,8 @@ used_on = "Coin door"
 need = "4"
 buy = 4
 priority = 1
-price = 0.69
+price_asis = 0.725
+purchased = true
 url = "https://pu-parts.com/1-4-20-x-1-1-4-inch-bolt"
 
 [[items]]
@@ -501,7 +517,8 @@ used_on = "Coin door"
 need = "4"
 buy = 4
 priority = 1
-price = 0.35
+price_asis = 0.3675
+purchased = true
 url = "https://pu-parts.com/coin-door-whiz-flange-locknut"
 
 [[items]]
@@ -513,7 +530,8 @@ used_on = "02 (SW_COIN_1, SW_COIN_2)"
 need = "2"
 buy = 2
 priority = 2
-price = 10.47
+price_asis = 11.0
+purchased = true
 url = "https://pu-parts.com/flipper-blattkontakt-schalter-einzelkontakt"
 note = "Confirm it is normally open and suits your coin-return button mount before ordering."
 
@@ -526,7 +544,8 @@ used_on = "02 (POTAR); 08 (bonding)"
 need = "1"
 buy = 1
 priority = 2
-price = 38.47
+price_asis = 40.41
+purchased = true
 url = "https://pu-parts.com/stern-ball-shooter-assembly"
 
 [[items]]
@@ -538,7 +557,8 @@ used_on = "Shooter"
 need = "1"
 buy = 1
 priority = 2
-price = 3.49
+price_asis = 3.67
+purchased = true
 url = "https://pu-parts.com/ball-shooter-mounting-plate"
 
 [[items]]
@@ -550,7 +570,8 @@ used_on = "Shooter"
 need = "3"
 buy = 3
 priority = 2
-price = 0.28
+price_asis = 0.29333
+purchased = true
 url = "https://pu-parts.com/10-32-1-2-pan-screw-with-locking-washer"
 
 [[items]]
@@ -563,7 +584,8 @@ need = "1"
 buy = 1
 priority = 1
 priority_note = "Must have: with two cats in the house, the glass keeps them off the OLED."
-price = 198.00
+price_asis = 207.98
+purchased = true
 url = "https://pu-parts.com/anti-reflective-pinball-glass-widebody"
 
 [[items]]
@@ -576,9 +598,25 @@ need = "2"
 buy = 2
 priority = 1
 priority_note = "Must have: the glass needs both side channels."
-price = 12.95
+price_asis = 13.38
+purchased = true
 url = "https://www.pinballshop.nl/cabinet-parts/siderails-and-trims/side-playfield-glass-trim-molding-rail-black/?sl=en"
-note = "The Williams number for the same channel Tukkari lists (Marco Specialties cross-references them). Fit both before measuring for the glass. Pick GLS or DPD: UPS charges 12.50 extra for the length."
+note = "The Williams number for the same channel Tukkari lists (Marco Specialties cross-references them). Fit both before measuring for the glass."
+
+[[items]]
+vendor = "pinballshop"
+group = "Shipping"
+name = "Shipping, paid order"
+part = "DPD Parcel"
+used_on = "Delivery"
+need = "1"
+buy = 1
+priority = 1
+price_asis = 20.12
+purchased = true
+url = ""
+note = "DPD €18.69 + payment processing €1.43, as invoiced, incl. 25 % VAT."
+
 [[items]]
 vendor = "pu"
 group = "Playfield glass"
@@ -589,7 +627,8 @@ need = "1"
 buy = 1
 priority = 1
 priority_note = "Must have: closes the glass at the back."
-price = 9.34
+price_asis = 9.81
+purchased = true
 url = "https://pu-parts.com/williams-bally-rear-black-plastic-playfield-glass-widebody-trim-03-8091-2"
 
 [[items]]
@@ -601,7 +640,8 @@ used_on = "02, 04 (flipper L/R, magna L/R)"
 need = "4"
 buy = 4
 priority = 1
-price = 2.40
+price_asis = 2.52
+purchased = true
 url = "https://pu-parts.com/cabinet-flipper-button-transparent-1-1-8-shaft-clear"
 
 [[items]]
@@ -613,7 +653,8 @@ used_on = "Flipper buttons"
 need = "4"
 buy = 4
 priority = 1
-price = 0.89
+price_asis = 0.935
+purchased = true
 url = "https://pu-parts.com/nut-for-flipper-button"
 
 [[items]]
@@ -627,7 +668,8 @@ buy = 5
 priority = 1
 priority_note = "One of the five is the PC power button. Volume, Menu and Night Mode could wait, but they're one order."
 
-price = 9.90
+price_asis = 10.4
+purchased = true
 url = "https://pu-parts.com/williams-bally-stern-red-start-button"
 note = "Replaces the Stern/Sega red assembly (sold out). Fits the 1 in holes under the cabinet; comes with switch, lamp and nut. It reads START, but nobody sees under the cabinet. Unlit by choice: pull the supplied bulbs out (they would only spill light into the under-cab strip) and wire just the switch."
 [[items]]
@@ -639,7 +681,8 @@ used_on = "02, 05 (Launch Ball)"
 need = "1"
 buy = 1
 priority = 1
-price = 10.61
+price_asis = 11.15
+purchased = true
 url = "https://pu-parts.com/williams-bally-launch-ball-button-red"
 note = "Reads \"Launch Ball\". Comes with push button, lamp assembly (bulb and switch) and nut. Swap the supplied lamp for a 12 V W5W LED."
 
@@ -652,8 +695,23 @@ used_on = "02 (TILT_BOB)"
 need = "1"
 buy = 1
 priority = 2
-price = 17.66
+price_asis = 18.55
+purchased = true
 url = "https://pu-parts.com/tilt-switch-assembly"
+
+[[items]]
+vendor = "pu"
+group = "Shipping"
+name = "Shipping, paid order"
+part = "DHL-Sperrgut (EU)"
+used_on = "Delivery"
+need = "1"
+buy = 1
+priority = 1
+price_asis = 70.00
+purchased = true
+url = ""
+note = "As invoiced, incl. 25 % VAT."
 
 [[items]]
 vendor = "arcadexpress"
@@ -1388,7 +1446,22 @@ need = "4"
 buy = 4
 priority = 3
 price_dkk = 13.50
+purchased = true
 url = "https://www.arcadeshoppen.dk/t-mold-18mm-sort.html"
+
+[[items]]
+vendor = "arcadeshoppen"
+group = "Shipping"
+name = "Shipping, paid order"
+part = "GLS home delivery"
+used_on = "Delivery"
+need = "1"
+buy = 1
+priority = 1
+price_dkk = 79.00
+purchased = true
+url = ""
+note = "As invoiced, incl. moms."
 
 # ---------------------------------------------------------------------------
 # Amazon.de
@@ -1706,11 +1779,10 @@ need = "1"
 buy = 1
 priority = 1
 priority_note = "Must have because it goes on first: apply the decals to the bare cabinet, before the legs, side rails, coin door and buttons are mounted."
-price_dkk = 3100.00
-estimate = true
+price_dkk = 2922.61
 purchased = true
 url = "https://www.flylanddesigns.com/product-tag/virtual-pinball/"
-note = "Landed estimate at ~6.7 kr/$: $249.95 wrap + $85 shipping ≈ 2,245 kr, + 0-6.5 % duty (depends on whether customs treats it as printed decals or self-adhesive film) ≈ 0-145 kr, + 25 % VAT ≈ 560-600 kr, + clearance fee ≈ 150-300 kr. Replace with the real figure when the customs invoice arrives."
+note = "Price paid, including shipping, duty and VAT."
 
 # ---------------------------------------------------------------------------
 # Real mechs: pinball.center, Smallcab, chimes
@@ -1865,6 +1937,15 @@ url = "https://www.pinballatelier.com/en/over"
 # ---------------------------------------------------------------------------
 # 3D prints — printed yourself, so no shop and no price
 # ---------------------------------------------------------------------------
+
+[[prints]]
+name = "Support button: holds the MX Button behind a cabinet flipper button"
+source = "Print your own (Arnoz's 3D Support Button is the reference)"
+used_on = "02, 04 (4 cabinet flipper/magna buttons)"
+need = "4"
+priority = 1
+url = "https://shop.arnoz.com/en/3d/80-74-3d-support-button.html"
+note = "Fit them with the flipper buttons, so the MX Buttons can be added in phase 3 without taking the switches off again. Check it also holds the leaf switch, as the lockbar version does."
 
 [[prints]]
 name = "DMD monitor bracket, VESA 75×75"
