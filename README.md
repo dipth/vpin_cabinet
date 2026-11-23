@@ -467,7 +467,7 @@ LED runs:
 
 Lengths to check that aren't fully covered by the BOM:
 - **Video cables you own:** OLED ~1.8 m, backglass ~1.8 m, DMD ~1.7 m (HDMI into
-  the 180° mini-HDMI adapter). 2 m cables are tight; 3 m are safe.
+  the 180° HDMI adapter). 2 m cables are tight; 3 m are safe.
 - **USB:** the Dude's Cab and the sound card are ~2.0 m and ~1.8 m from the PC.
   The BOM adds two 2 m USB 2.0 extensions (still no hub).
 - **DMD USB-C power cable:** ~1.8 m from the charger on the rear floor to the DMD.

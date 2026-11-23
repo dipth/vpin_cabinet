@@ -159,11 +159,11 @@ why = "The High Power SSF kit, 4.1 with the optional subwoofer (amp, PSU, 7.1 so
 
 [[vendors]]
 id = "pricerunner"
-name = "Displays (PriceRunner DK)"
+name = "Displays (Danish shops)"
 country = "Denmark"
 site = "https://www.pricerunner.dk/"
-shipping = "Depends on the shop you pick."
-why = "Playfield and backglass screens. The OLED is bought (4,725 kr); the backglass is still an estimate, so compare before buying."
+shipping = "Prices as paid."
+why = "Playfield and backglass screens, both bought: the LG OLED and a Samsung Odyssey G5 from Proshop."
 
 # ---------------------------------------------------------------------------
 # Tukkari
@@ -431,6 +431,20 @@ url = "https://pu-parts.com/williams-bally-new-style-leg-bracket"
 [[items]]
 vendor = "pu"
 group = "Legs"
+name = "#8 × 5/8\" slotted hex-head wood screw for the new-style leg bracket"
+part = "Leg bracket screw"
+used_on = "Cabinet (fixes the 4 leg brackets inside the cabinet)"
+need = "24"
+buy = 24
+priority = 1
+price_asis = 0.3676
+purchased = true
+url = "https://pu-parts.com/8-5-8-inch-hex-head-wood-screw-for-new-style-leg-bracket"
+note = "Not included with the brackets, and missing from Tukkari's parts list. Listed price; the delivery note has no prices."
+
+[[items]]
+vendor = "pu"
+group = "Legs"
 name = "Heavy-duty leg leveler, black"
 part = "Leg leveler"
 used_on = "Cabinet"
@@ -565,14 +579,29 @@ url = "https://pu-parts.com/ball-shooter-mounting-plate"
 vendor = "pu"
 group = "Shooter"
 name = "#10-32 × 1/2\" pan screw with locking washer"
-part = "Shooter screw"
-used_on = "Shooter"
-need = "3"
+part = "Shooter screw (spare)"
+used_on = "Spare"
+need = "0"
 buy = 3
 priority = 2
 price_asis = 0.29333
 purchased = true
 url = "https://pu-parts.com/10-32-1-2-pan-screw-with-locking-washer"
+note = "Bought from Tukkari's parts list, but they don't fit: the shooter housing's holes aren't threaded. Kept as spares; the thread-cutting screws below replace them."
+
+[[items]]
+vendor = "pu"
+group = "Shooter"
+name = "#10-32 × 1/2\" machine screw, pan head, thread-cutting (Stern #237-6033-00)"
+part = "Shooter screw 237-6033-00"
+used_on = "Shooter (mounting plate → housing)"
+need = "3"
+buy = 6
+priority = 2
+price_asis = 0.3571
+purchased = true
+url = "https://pu-parts.com/10-32-x-1-2-inch-machine-screw"
+note = "The screw PU-Parts and Marco list for the Stern shooter housing; it cuts its own thread in the housing's plain holes. Drive it slowly and straight, and don't overtighten. Listed price; the delivery note has no prices."
 
 [[items]]
 vendor = "pu"
@@ -1479,33 +1508,35 @@ priority = 2
 price_asis = 75.99
 purchased = true
 url = "https://www.amazon.de/dp/B0BXSNK5KD"
-note = "Mini-HDMI video and USB-C power on the side, with a 20 W USB-C charger, two USB-C cables and a mini-HDMI to HDMI cable in the box. The charger goes on SWITCHED 3 (sheet 01)."
+note = "Full-size HDMI video and USB-C power on the side, with a 20 W USB-C charger and two USB-C cables in the box. The charger goes on SWITCHED 3 (sheet 01)."
 
 [[items]]
 vendor = "amazon"
 group = "Displays"
-name = "Mini-HDMI male → HDMI female adapter, 180° U-shape"
-part = "Duttek B0BXK8ZCVD (down angle)"
+name = "HDMI male → HDMI female adapter, 180° U-shape"
+part = "HDMI 180° U-adapter (Type A, up or down)"
 used_on = "06 (DMD video)"
 need = "1"
 buy = 1
 priority = 2
-price_dkk = 57.26
-url = "https://www.amazon.de/dp/B0BXK8ZCVD"
-note = "Tukkari: the DMD's side ports need 180° adapters to fit. Up or down decides which way the cable turns back, so check against the bracket first; the up-angle version is B0BXKBM4N9. Then run a normal 3 m HDMI cable from the GPU into it."
+price_asis = 6.99
+purchased = true
+url = "https://www.amazon.de/s?k=HDMI+Adapter+180+Grad+U-Form+Stecker+Buchse"
+note = "Tukkari: the DMD's side ports need 180° adapters to fit. The UPERFECT takes full-size HDMI, so pick a full-size (Type A) adapter, not a mini-HDMI one. Up or down decides which way the cable turns back, so check against the bracket first. Then run a normal 3 m HDMI cable from the GPU into it."
 
 [[items]]
 vendor = "amazon"
 group = "Displays"
-name = "USB-C male → female adapter, 180° U-shape, 100 W, pack of 2"
-part = "B0FBWMPW1P"
+name = "USB-C male → female adapter, 180° U-shape"
+part = "USB-C 180° U-adapter"
 used_on = "01, 06 (DMD power)"
 need = "1"
 buy = 1
 priority = 2
-price_dkk = 31.32
+price_asis = 7.99
+purchased = true
 url = "https://www.amazon.de/dp/B0FBWMPW1P"
-note = "For the DMD's USB-C power port. The second one is a spare."
+note = "For the DMD's USB-C power port."
 
 [[items]]
 vendor = "amazon"
@@ -1642,6 +1673,8 @@ used_on = "Floor trays for 4 segregated lanes: mains, DC + LED, speakers, signal
 need = "≈6.8 m floor + short vertical runs"
 buy = 3
 priority = 1
+price_asis = 25.49
+purchased = true
 url = "https://www.amazon.de/-/en/Stageek-Management-Self-Adhesive-Ceiling-Mounting-black/dp/B07FFN2HN6?th=1"
 note = "All wire lengths are routed through these. 40 × 20 mm profile. Use the included screws as well as the adhesive, since the cabinet gets warm."
 
@@ -1758,16 +1791,16 @@ url = "https://www.pricerunner.dk/search?q=OLED42C54LA"
 [[items]]
 vendor = "pricerunner"
 group = "Displays"
-name = "ViewSonic VA3209-MH 32\" (backglass)"
-part = "VA3209-MH"
+name = "Samsung Odyssey G5 32\" QHD 180 Hz IPS (backglass)"
+part = "LS32FG506EUXEN"
 used_on = "01, 06 (BACKGLASS)"
 need = "1"
 buy = 1
 priority = 2
-price_dkk = 1500.00
-estimate = true
-url = "https://www.pricerunner.dk/pl/25-3202780891/Skaerme/Viewsonic-Va3209-mh-Va-Sammenlign-Priser"
-note = "Sheet 06 assumes DisplayPort for the backglass; check which inputs this model has before settling on cables."
+price_dkk = 1333.00
+purchased = true
+url = "https://www.proshop.dk/Skaerm/32-Samsung-LS32FG506EUXEN-2560x1440-QHD-180Hz-IPS/3433917"
+note = "Bought from Proshop instead of the ViewSonic VA3209-MH, which only had HDMI and VGA. DisplayPort 1.2 + HDMI, flat, VESA 100 × 100, 714.6 × 418.4 × 45.7 mm without the stand, internal 100-240 V supply. Run it over DisplayPort; set it to 60 Hz in Windows."
 
 [[items]]
 vendor = "flyland"

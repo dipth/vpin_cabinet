@@ -55,11 +55,11 @@ connectors:
     bgcolor: "#dde8ff"
     pinlabels: [HDMI IN (4K 120 Hz port), LAN]
   BACKGLASS:
-    type: 32 in IPS monitor - backglass
+    type: Samsung Odyssey G5 32 in QHD IPS - backglass (set to 60 Hz)
     bgcolor: "#dde8ff"
     pinlabels: [DP IN]
   DMD:
-    type: UPERFECT 15.6 in (DMD) - mini-HDMI in, through a 180° adapter
+    type: UPERFECT 15.6 in (DMD) - HDMI in, through a 180° adapter
     bgcolor: "#dde8ff"
     pinlabels: [HDMI IN]
   ROUTER:
@@ -137,7 +137,7 @@ cables:
     length: 1.8
   V_DMD:
     category: bundle
-    type: HDMI High Speed, 3 m, into the 180° mini-HDMI adapter (the supplied mini-HDMI cable is for bench tests)
+    type: HDMI High Speed, 3 m, into the 180° HDMI adapter
     wirecount: 1
     colors: [BK]
     length: 1.7
