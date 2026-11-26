@@ -36,12 +36,20 @@ P = {
     "X_FLIP_L": (250, 60, 250),
     "X_FLIP_R": (250, 525, 250),
     "FLIP_SPLICE": (250, 290, 250),
+    # flipper shelf ends: slings outermost, flippers inside them, each flipper's PTC at its coil
+    "SLING_L": (225, 45, 270), "SLING_R": (225, 540, 270),
+    "FLIPPER_L": (275, 130, 270), "FLIPPER_R": (275, 455, 270),
+    "PTC_L": (275, 95, 255), "PTC_R": (275, 490, 255),
     "INTERLOCK": (15, 220, 250),
     "PERSPEX_L": (110, 30, 380),
     "PERSPEX_R": (110, 555, 380),
     # bumper-row braces (underside)
     "X_BUMP_F": (610, 60, 360),
     "X_BUMP_R": (940, 60, 420),
+    "SPL_BUMP_F": (625, 100, 360), "SPL_BUMP_R": (955, 100, 420),
+    # pop bumpers, three per row, on top of their brace
+    "BUMP_F_L": (610, 150, 400), "BUMP_F_M": (610, 292, 400), "BUMP_F_R": (610, 435, 400),
+    "BUMP_R_L": (940, 150, 460), "BUMP_R_M": (940, 292, 460), "BUMP_R_R": (940, 435, 460),
     # floor toys and audio
     "GEAR": (850, 560, 150),     # upper right: right wall, in front of the 5 V supply
     "SHAKER_MOTOR": (450, 480, 60),
@@ -204,6 +212,22 @@ PATHS = {
     "09/R_BELLS": ["BUNNY1", DROP_L, L(1225), (1225, 10, 300), (1265, 10, 300), "BELL_L", "BELL_S"],
     "09/PW_KNOCKER": ["FB24", (1225, 10, 235), (1225, 10, 600), "NECK_L"],
     "09/R_KNOCKER": ["BUNNY1", DROP_L, L(1225), (1225, 10, 600), "NECK_L"],
+}
+
+# Short local leads, drawn by build_3d.py only: their lengths stay as on the sheets.
+LOCAL = {
+    "09/C_FLIP_L": ["SLING_L", "X_FLIP_L", "PTC_L"],   # one 4-core lead: sling one way, flipper the other
+    "09/C_PTC_L": ["PTC_L", "FLIPPER_L"],
+    "09/C_FLIP_R": ["SLING_R", "X_FLIP_R", "PTC_R"],
+    "09/C_PTC_R": ["PTC_R", "FLIPPER_R"],
+    "09/C_BUMP_F": ["X_BUMP_F", "SPL_BUMP_F"],
+    "09/C_BF_L": ["SPL_BUMP_F", "BUMP_F_L"],
+    "09/C_BF_M": ["SPL_BUMP_F", "BUMP_F_M"],
+    "09/C_BF_R": ["SPL_BUMP_F", "BUMP_F_R"],
+    "09/C_BUMP_R": ["X_BUMP_R", "SPL_BUMP_R"],
+    "09/C_BR_L": ["SPL_BUMP_R", "BUMP_R_L"],
+    "09/C_BR_M": ["SPL_BUMP_R", "BUMP_R_M"],
+    "09/C_BR_R": ["SPL_BUMP_R", "BUMP_R_R"],
 }
 
 # Cables whose length is the supplied cord's, not ours: print, don't apply.

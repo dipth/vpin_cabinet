@@ -7,7 +7,9 @@ The diagrams and per-sheet bills of materials are generated with
 are all managed by [mise](https://mise.jdx.dev).
 
 **Published plan:** <https://dipth.github.io/vpin_cabinet/> (all sheets) and
-<https://dipth.github.io/vpin_cabinet/bom.html> (shopping list). GitHub Actions
+<https://dipth.github.io/vpin_cabinet/bom.html> (shopping list), plus a rough
+3D view of the cabinet and its cable runs at
+<https://dipth.github.io/vpin_cabinet/cabinet3d.html>. GitHub Actions
 rebuilds and republishes it on every push to `main`; pull requests get the
 build as a downloadable artifact instead.
 
@@ -27,7 +29,7 @@ mise run open
 
 | Task | What it does |
 | --- | --- |
-| `mise run build` | Renders every `harness/[0-9]*.yml` to `build/` (HTML with BOM, SVG, PNG, TSV) and writes `build/index.html` |
+| `mise run build` | Renders every `harness/[0-9]*.yml` to `build/` (HTML with BOM, SVG, PNG, TSV) and writes `build/index.html`, `build/bom.html` and `build/cabinet3d.html` |
 | `mise run open` | Builds, then opens the index in your browser |
 | `mise run clean` | Deletes `build/` |
 
@@ -41,6 +43,9 @@ Tooling notes:
   It is prepended to every sheet with `wireviz --prepend`.
 - `scripts/routing.py` holds component positions and computes the routed cable
   lengths (`python scripts/routing.py --apply`); see *Cable routing*.
+- `scripts/build_3d.py` turns the same positions and paths into
+  `build/cabinet3d.html`, a three.js view (pinned CDN version) with every part
+  and cable, filterable by lane and sheet.
 - CI (`.github/workflows/build.yml`) installs the same pinned tools through
   `jdx/mise-action` and runs `mise run build`.
 
@@ -422,6 +427,10 @@ Rules for the lanes:
 - **Crossings:** where lanes meet, cross at right angles, never alongside.
 - **Keep the shelves free:** route nothing across a brace's lift-out path.
 - Use the included screws as well as the adhesive, since the cabinet gets warm.
+
+To see the runs in place, open `build/cabinet3d.html` (or the published copy):
+hover or click a cable for its sheet, lane and routed length, or a part for the
+cables that end at it.
 
 How lengths are worked out: each run drops from the part to the nearest tray of
 its own lane, follows that lane, then climbs to the other end, plus 15 cm of
