@@ -1171,19 +1171,6 @@ url = "https://www.reichelt.com/dk/en/shop/product/speaker_cable_2x0_75_mm_brown
 
 [[items]]
 vendor = "reichelt"
-group = "Signal and speaker cable"
-name = "Speaker cable 2 × 1.5 mm², black, 10 m"
-part = "Speaker cable 2 x 1.5, 10 m"
-used_on = "06 (backbox speakers incl. the backbox-side leads, subwoofer), 01 (amp 24 V DC extension)"
-need = "≈9.6 m"
-buy = 2
-priority = 2
-price = 24.79
-url = "https://www.reichelt.com/dk/en/shop/product/speaker_cable_2_x_1_5_10_m_black-322759"
-note = "The CSD kit brings its own exciter and shaker leads; routed from the amp on the flipper shelf the exciters need up to ~2.4 m; extend short pre-cut leads from the second reel. Avoid cheaper CCA (copper-clad aluminium) cable."
-
-[[items]]
-vendor = "reichelt"
 group = "Terminals and small parts"
 name = "WAGO 221-415 lever splice, 5-way"
 part = "WAGO 221-415"
@@ -1677,6 +1664,19 @@ price_asis = 25.49
 purchased = true
 url = "https://www.amazon.de/-/en/Stageek-Management-Self-Adhesive-Ceiling-Mounting-black/dp/B07FFN2HN6?th=1"
 note = "All wire lengths are routed through these. 40 × 20 mm profile. Use the included screws as well as the adhesive, since the cabinet gets warm."
+
+[[items]]
+vendor = "amazon"
+group = "Signal and speaker cable"
+name = "PremiumCord speaker cable 2 × 1.5 mm², 100 % copper, 25 m, transparent"
+part = "PremiumCord 2 x 1.5 mm², 25 m (B08PFW3Q9J)"
+used_on = "06 (backbox speakers incl. the backbox-side leads, subwoofer), 01 (amp 24 V DC extension)"
+need = "≈9.6 m"
+buy = 1
+priority = 2
+price_dkk = 160.92
+url = "https://www.amazon.de/dp/B08PFW3Q9J"
+note = "Sold and shipped by Amazon. Moved from Reichelt's 2 × 10 m Omnitronic reels during Black Week 2026 (DKK 161 vs ≈DKK 389), with 5 m more cable. The CSD kit brings its own exciter and shaker leads; routed from the amp on the flipper shelf the exciters need up to ~2.4 m, so extend short pre-cut leads from this reel. Copper, not CCA (copper-clad aluminium). The insulation is clear, so check polarity by the marked conductor."
 
 # ---------------------------------------------------------------------------
 # CSD / displays / not decided
