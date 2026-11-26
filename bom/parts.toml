@@ -253,7 +253,7 @@ buy = 2
 priority = 3
 price = 75.00
 url = "https://shop.arnoz.com/en/accueil/149-bunny.html"
-note = "Delivered without fuses (16 x 5x20 mm each, listed under Reichelt and Amazon). The add-on's board shelf is pre-drilled for one; drill standoff holes for the second."
+note = "Delivered without fuses (16 x 5x20 mm each, listed under Reichelt and Amazon). The add-on's board shelf is pre-drilled for both BUNNYs and the Super Dude's Cab, mounted on PCB standoffs (not Arnoz's printed brackets). Check the standoffs come with the add-on; if not, get an M3 standoff kit."
 
 [[items]]
 vendor = "arnoz"
@@ -1681,6 +1681,20 @@ note = "All wire lengths are routed through these. 40 × 20 mm profile. Use the 
 # ---------------------------------------------------------------------------
 # CSD / displays / not decided
 # ---------------------------------------------------------------------------
+
+[[items]]
+vendor = "amazon"
+group = "Real mechs"
+name = "M6 × 12 mm thumb knob screws (star or knurled knob), 8 pcs"
+part = "M6×12 knob screw"
+used_on = "Real-mech add-on (shelf mounting, replaces the shelf bolts)"
+need = "8"
+buy = 1
+priority = 3
+price_dkk = 60.00
+estimate = true
+url = "https://www.amazon.de/s?k=M6+x+12+Sterngriffschraube"
+note = "Tukkari's tip for the real-mech add-on (they link a Temu set): lift a shelf out without tools. Check the shelves' bolt thread is M6 before ordering."
 
 [[items]]
 vendor = "amazon"

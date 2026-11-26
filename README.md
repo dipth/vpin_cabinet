@@ -287,7 +287,7 @@ braces, each with a clear acrylic shield on top:
 | Brace | Size (widebody) | Carries |
 | --- | --- | --- |
 | Board shelf, front | 585 × 150 mm | Super Dude's Cab, BUNNY 1 and BUNNY 2, under a Perspex cover lit by the coin door interlock |
-| Flipper shelf, behind it | 585 × 100 mm | Both flippers, both slingshots, the SSF amp and the USB sound card |
+| Flipper shelf, behind it | 585 × 100 mm | Both flippers, both slingshots, the SSF amp and the USB sound card (check the amp fits, see below) |
 | Front bumper row, mid-cabinet | 585 × 100 mm | Three pop bumpers |
 | Rear bumper row, near the backbox | 550 × 82 mm | Three pop bumpers |
 
@@ -552,7 +552,11 @@ documented and are assumptions. Check these before crimping:
 10. **Real-mech add-on dimensions and positions**: the brace sizes come from
    James' widebody build; their exact x-positions, and where the PC and the
    rear PSUs fit around them, are estimates in `scripts/routing.py`. Measure
-   once the add-on arrives and re-run it.
+   once the add-on arrives and re-run it. Also check that the CSD amp fits on
+   the flipper shelf: Tukkari designed it for small XY-S100H / XY-S220H amp
+   boards in a printed housing. If it doesn't, the amp goes on the floor by its
+   brick. And check whether the PCB standoffs for the board shelf come with the
+   add-on.
 11. **Coil diodes**: check every flipper, bumper, chime, bell and knocker coil
    for a fitted diode before wiring it.
 12. **Night Mode**: the Dude's Cab accepts one Night Mode input. Either choose

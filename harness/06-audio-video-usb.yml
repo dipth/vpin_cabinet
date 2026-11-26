@@ -32,6 +32,11 @@ metadata:
     outlet). Do not power it from the Mean Well rails. The brick sits on the
     rear floor by the strip; its DC lead is extended forward in lane 3 to the
     amp on the real-mech flipper shelf.<br/>
+    CHECK THE AMP FITS: Tukkari designed the flipper shelf (585 x 100 mm) with a
+    printed housing for small XY-S100H / XY-S220H amp boards, not the CSD amp.
+    Measure the CSD amp against the shelf, next to both flippers and slings. If
+    it doesn't fit, put it on the cabinet floor by its brick instead, and
+    re-run scripts/routing.py for the speaker lead lengths.<br/>
     REMOVABLE FLIPPER SHELF: the amp's own pluggable green output connectors
     are the shelf disconnect for every speaker lead, so the shelf lifts out
     without touching a screw terminal.<br/>
