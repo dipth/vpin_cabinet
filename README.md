@@ -91,7 +91,7 @@ start.
 
 | Phase | What it gets you | Sheets |
 | --- | --- | --- |
-| **1 · Must have** | A playable, safe cabinet on the OLED: flipper and magna buttons, Start, Launch Ball, Exit, the under-cab cluster with the PC power button, cooling, the mains inlet and strip, the full earth loop, all cable trays, and the coin door and playfield glass (they keep the cats out of the cabinet and off the OLED) | 01 (inlet, coupler, strip, earth bar), 02 (most inputs), 07 (fans), 08 |
+| **1 · Must have** | A playable, safe cabinet on the OLED: flipper and magna buttons, Start, Launch Ball, Exit, the under-cab cluster with the PC power button, cooling, the mains inlet and strip, the full earth loop, all cable trays, and the coin door and playfield glass (they keep the cats out of the cabinet and off the OLED) | 01 (inlet, strip, earth bar), 02 (most inputs), 07 (fans), 08 |
 | **2 · Should have** | The full experience: backglass and DMD, SSF sound, the plunger, tilt, Fire, Return, and the coin switches with The BRAIN | 02 (the rest), 06, 07 (thermistor) |
 | **3 · Later** | The light show and the real mechs: the three Mean Well supplies and fuse blocks, both BUNNY boards, HD backboard, MX Flash, side, under-cab and backbox strips, speaker rings, MX Buttons, button lamps, flippers, slings, pop bumpers, chimes, bells, knocker, motors and trim | 01 (PSU cords), 03, 04, 05, 09 |
 
@@ -144,7 +144,8 @@ flowchart LR
 - Plug the cabinet into an **HPFI/RCD-protected** socket (standard in DK).
 - Danish type K and Schuko type F plugs are **reversible**, so the inlet switch
   must be **double-pole** and both L and N are treated as live.
-- Field-wired 230 V is limited to the inlet → coupler lead and the cut ends of
+- Field-wired 230 V is limited to the power strip's own cord (plug cut off, wired
+  to the inlet tabs and the earth bar) and the cut ends of
   three moulded Schuko cords in the Mean Well terminal blocks (under terminal
   covers). There is no distribution box: each Mean Well has its own switched
   outlet. Everything else plugs in with moulded, CE-marked cords.
@@ -389,7 +390,7 @@ lanes so noisy and sensitive wiring never share a tray.
 
 | Lane | Carries | Route |
 |---|---|---|
-| **1 · Mains** | inlet, coupler, strip, the three PSU cords, moulded cords | rear floor, along the rear wall under the strip; the PSU cords go straight into the two rear corners |
+| **1 · Mains** | inlet, strip and its cord, the three PSU cords, moulded cords | rear floor, along the rear wall under the strip; the PSU cords go straight into the two rear corners |
 | **2a · 5 V + LED** | 5 V feeds, LED data with its ground reference | right-wall floor tray, up the rear-right corner to the backboard; crosses to the left along the underside of the rear bumper-row brace |
 | **2b · Toy power** | 12 V and 24 V feeds, BUNNY grounds, toy and coil returns | left-wall floor tray; crosses to the right along the underside of the front bumper-row brace; up the rear-left corner to the backbox |
 | **3 · Audio, USB, video** | speaker leads, the amp's 24 V, USB, video, fan and thermistor leads, PC power lead | centre floor tray from the PC to the flipper shelf; up the rear-left corner (separate tray) to the backbox |
@@ -452,7 +453,7 @@ lengths change):
   higher up). Allow ~4 cm beside each long edge of a fuse block for the wires.
   Nothing sticks out more than ~6 cm from a side wall, leaving ~46 cm for the PC.
 - **Rear floor:** PC in the middle, amp brick and DMD charger beside it; inlet,
-  coupler and earth bar at the right.
+  strip cord and earth bar at the right.
 - **Rear wall:** the strip low, two exhaust fans high with the shell bells either side.
 - **Middle floor:** shaker motor (right), BST-1 bass shaker and the 6.5" sub in
   the centre. Keep the shaker off the floor beneath the Dude's Cab.

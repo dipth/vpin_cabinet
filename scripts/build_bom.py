@@ -28,8 +28,8 @@ CHANGES = [
     ),
     (
         "Inlet earth: one wire per PE tab.",
-        "The inlet's PE tab takes only the feed to the earth bar, and the coupler's PE "
-        "wire starts at the bar.",
+        "The inlet's PE tab takes only the feed to the earth bar, and the strip cord's PE "
+        "core ends at the bar.",
     ),
     (
         "Real mechs on the Tukkari real-mech add-on.",

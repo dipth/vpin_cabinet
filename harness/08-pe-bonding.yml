@@ -65,10 +65,10 @@ connectors:
     subtype: cabinet floor, centre-rear (near the inlet)
     bgcolor: "#ffd6d6"
     bgcolor_title: "#ff9e9e"
-    pinlabels: [FEED (inlet PE), LOOP OUT, LOOP RETURN, COUPLER PE, SPARE]
+    pinlabels: [FEED (inlet PE), LOOP OUT, LOOP RETURN, STRIP PE, SPARE]
     notes: >-
-      Start and finish of the bonding loop. COUPLER PE feeds the mains coupler
-      (sheet 01), so the inlet's PE tab carries only one wire. One conductor per
+      Start and finish of the bonding loop. STRIP PE takes the PE core of the
+      strip's cord (sheet 01), so the inlet's PE tab carries only one wire. One conductor per
       clamp. Mark the bar with the earth symbol.
 
   COIN_DOOR_FRAME:
@@ -187,7 +187,7 @@ cables:
     wirecount: 1
     colors: [GNYE]
     length: 0.6
-    notes: From the inlet PE tab (sheet 01). It is the only wire on that tab; the coupler's PE starts at the bar.
+    notes: From the inlet PE tab (sheet 01). It is the only wire on that tab; the strip cord's PE ends at the bar.
 
   W_PE_01: &pe_bond
     type: PE loop wire, H07V-K

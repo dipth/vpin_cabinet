@@ -72,7 +72,7 @@ P = {
     "AMP_PSU": (1150, 120, 40),
     "DMD_PSU": (1240, 300, 15),
     "INLET": (1270, 520, 150),
-    "COUPLER": (1245, 430, 15),
+    "STRIP_CORD": (1255, 500, 60),   # where the strip's cord leaves it (right end)
     "PE_BAR": (1245, 480, 15),
     # strip outlets, rear wall
     "SW1": (1255, 470, 60), "SW2": (1255, 120, 60), "SW3": (1255, 170, 60),
@@ -121,7 +121,7 @@ LEFT_UP = (1225, 10)     # climb point: the rear-left corner, behind the PSUs
 
 PATHS = {
     # sheet 01 - mains
-    "01/W_INLET": ["INLET", "COUPLER"],
+    "01/W_STRIP": ["INLET", (1250, 500, 10), "STRIP_CORD"],
     "01/W_PE_FEED": ["INLET", "PE_BAR"],
     "01/C_PSU_5V": ["SW1", (1250, 470, 10), (1250, 560, 10), "PSU5_DC"],
     "01/C_PSU_12V": ["SW2", (1250, 120, 10), (1250, 25, 10), "PSU12_DC"],

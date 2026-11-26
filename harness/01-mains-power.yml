@@ -4,13 +4,14 @@ metadata:
     Wall socket → switched/fused C14 inlet → master/slave strip → displays,
     PC, amp and the three Mean Well DC supplies (5 V, 12 V, 24 V). Each Mean
     Well has its own switched outlet and a moulded Schuko cord, so the only
-    field-wired 230 V is the short inlet → coupler run and the three cord ends
-    in the PSU terminal blocks. There is no distribution box.
+    field-wired 230 V is the strip's own cord (plug cut off) on the inlet
+    tabs and the earth bar, and the three cord ends in the PSU terminal
+    blocks. There is no distribution box and no coupler.
   notes: >-
     REMOVABLE BACKBOX: no field wiring goes up the neck. The backglass cord and
     the DMD's USB-C power cable are moulded cables that unplug at the monitors; keep the
     DMD's USB-C charger in the cabinet so only its thin cable crosses.<br/>
-    BUILD PHASES: the inlet, coupler, strip, earth bar and moulded cords are
+    BUILD PHASES: the inlet, strip, earth bar and moulded cords are
     phase 1. The three Mean Well PSUs and their cords are phase 3: until then
     SWITCHED 1-3 stay free.<br/>
     DENMARK: 230 V / 50 Hz. Wall socket must be on an HPFI/RCD-protected
@@ -25,7 +26,8 @@ metadata:
     INRUSH: switch-mode PSUs draw a large current spike at switch-on (about
     40-60 A for a few ms each). The strip maker gives no relay inrush rating: if
     the switched outlets ever stay on with the PC off, the relay has welded, so
-    replace the strip.<br/>
+    replace the strip: its cord is wired to the inlet, so re-crimp the new
+    strip's cut cord the same way.<br/>
     CABLE LANE 1 (mains): 230 V runs only in the rear floor tray, along the rear
     wall under the strip. The PSU cords leave it straight into the two rear
     corners. Never share a tray with LED data, speaker, toy or button wiring.<br/>
@@ -66,23 +68,16 @@ connectors:
       - type: Rubber boot / terminal cover for inlet tabs
         qty: 1
 
-  X_COUPLER:
-    type: Inline socket (coupler), type F, rubber, 16 A
-    subtype: screw-clamp, cable strain relief
-    bgcolor: "#ffd6d6"
-    pinlabels: [L, N, PE, SOCKET]
-    notes: Screw to the cabinet floor with a P-clip; lets the strip be swapped without rewiring.
-
   PE_BAR:
     type: PE earth bar, brass, 4-way, insulated mounting
     subtype: cabinet floor, centre-rear (near the inlet)
     bgcolor: "#ffd6d6"
     bgcolor_title: "#ff9e9e"
-    pinlabels: [FEED (inlet PE), LOOP OUT, LOOP RETURN, COUPLER PE, SPARE]
+    pinlabels: [FEED (inlet PE), LOOP OUT, LOOP RETURN, STRIP PE, SPARE]
     notes: >-
       Start and finish of the protective-earth bonding loop (sheet 08), and the
       PE star point: the inlet's PE tab carries ONE wire, to this bar, and the
-      coupler's PE starts here too.
+      strip cord's PE core ends here too.
 
   STRIP:
     type: Master/slave power strip
@@ -90,7 +85,7 @@ connectors:
     manufacturer: Brennenstuhl
     bgcolor: "#ffd6d6"
     bgcolor_title: "#ff9e9e"
-    pinlabels: [PLUG, MASTER, SWITCHED 1, SWITCHED 2, SWITCHED 3, SWITCHED 4, SWITCHED 5, ALWAYS ON 1, ALWAYS ON 2]
+    pinlabels: [CORD, MASTER, SWITCHED 1, SWITCHED 2, SWITCHED 3, SWITCHED 4, SWITCHED 5, ALWAYS ON 1, ALWAYS ON 2]
     subtype: "rear wall, under the fans and bells"
     notes: >-
       Set the threshold dial (8-80 W) so the switched outlets come on with the PC
@@ -170,13 +165,26 @@ cables:
     type: Mains cord, type K/F plug → IEC C13, 3G1.0, 10 A
     length: 2
 
-  W_INLET:
+  W_STRIP:
     <<: *mains_3core
+    type: "The strip's own cord, H05VV-F 3G1.5, moulded plug cut off (field-wired)"
     length: 0.6
+    additional_components:
+      - type: Fully insulated 4.8 mm receptacle 1.5-2.5 mm2 (L and N, inlet end)
+        qty: 2
+      - type: Insulated ring lug 1.5-2.5 mm2 (PE, earth bar end)
+        qty: 1
+      - type: P-clip strain relief on the outer sheath, near the inlet
+        qty: 1
     notes: >-
-      L and N run inlet tabs → coupler. The same cable's PE core starts at the
-      earth bar instead of the inlet, so each inlet tab carries exactly one
-      wire. Fully insulated 4.8 mm receptacles on the inlet.
+      Cut the plug off and shorten the cord to this length, leaving enough slack
+      to lift the strip out. Brown (L) and blue (N) go on the inlet's L and N
+      tabs; L/N polarity does not matter (reversible plugs, double-pole
+      switch). The green/yellow PE core goes to the earth bar, not the inlet,
+      so each inlet tab carries exactly one wire. Strip the PE core about 2 cm
+      longer than L and N so it is the last to tear free. Clamp the outer
+      sheath to the floor with a P-clip a few cm from the inlet, so a tug on the
+      strip never pulls on the crimps.
 
   W_PE_FEED:
     type: PE bond wire, H07V-K
@@ -185,17 +193,12 @@ cables:
     wirecount: 1
     colors: [GNYE]
     length: 0.5
-    notes: Inlet PE tab → earth bar. It is the only wire on that tab; the coupler's PE starts at the bar.
+    notes: Inlet PE tab → earth bar. It is the only wire on that tab; the strip cord's PE ends at the bar.
     additional_components:
       - type: Fully insulated 4.8 mm receptacle (inlet end)
         qty: 1
       - type: Insulated ring terminal 2.5 mm2 (bar end)
         qty: 1
-  C_STRIP:
-    <<: *molded_cord
-    type: Power strip's own plug
-    length: 0
-
   C_PC:
     <<: *molded_cord
     type: Type F → IEC C13 cord
@@ -252,25 +255,21 @@ connections:
     - C_WALL: [1]
     - X_INLET: [C14 IN]
 
-  # inlet → coupler (field-wired)
+  # inlet → strip: the strip's own cord, plug cut off (field-wired)
   - - X_INLET: [L, N]
-    - W_INLET: [1-2]
-    - X_COUPLER: [L, N]
-  # the PE core of the same cable starts at the earth bar, not the inlet tab
-  - - PE_BAR: [COUPLER PE]
-    - W_INLET: [3]
-    - X_COUPLER: [PE]
+    - W_STRIP: [1-2]
+    - STRIP: [CORD, CORD]
+  # the PE core of the same cord ends at the earth bar, not the inlet tab
+  - - PE_BAR: [STRIP PE]
+    - W_STRIP: [3]
+    - STRIP: [CORD]
 
   # PE: inlet → earth bar. The bonding loop itself is sheet 08.
   - - X_INLET: [PE]
     - W_PE_FEED: [1]
     - PE_BAR: [FEED (inlet PE)]
 
-  # strip
-  - - X_COUPLER: [SOCKET]
-    - C_STRIP: [1]
-    - STRIP: [PLUG]
-
+  # strip outlets
   - - STRIP: [MASTER]
     - C_PC: [1]
     - PC: [AC IN]

@@ -51,7 +51,7 @@ GROUPS = {
 }
 GROUP_RULES = [  # first match wins
     ("pe", r"PE_BAR"),
-    ("power", r"PSU|^FB|INLET|COUPLER|^SW\d|MASTER|^AO\d"),
+    ("power", r"PSU|^FB|INLET|STRIP_CORD|^SW\d|MASTER|^AO\d"),
     ("neck", r"^NECK"),
     ("led", r"^P\d|FLASH|SIDE|^UC_|MXB"),
     ("toys", r"BUNNY|^X_|BUMP|FLIPPER|SLING|^PTC_|SPLICE|GEAR|SHAKER_MOTOR|CHIMES|BELL|PERSPEX|INTERLOCK"),
@@ -71,7 +71,7 @@ LABELS = {
     "PSU5_DC": "5 V PSU (RSP-320-5)", "FB12": "12 V fuse block", "FB24": "24 V fuse block",
     "FB5": "5 V fuse block", "PC_IO": "PC (rear I/O)", "FAN_HUB": "Fan hub",
     "AMP_PSU": "Amp power brick", "DMD_PSU": "DMD charger", "INLET": "Mains inlet",
-    "COUPLER": "Mains coupler", "PE_BAR": "Earth bar", "MASTER": "Strip master",
+    "STRIP_CORD": "Strip cord", "PE_BAR": "Earth bar", "MASTER": "Strip master",
     "OLED_IN": "Playfield OLED input", "THERM": "Thermistor",
     "MXB_MAGNA_R": "MX Buttons (right magna)", "FAN_FRONT": "Front fan",
     "PC_POWER_BTN": "PC power button", "UC_HOLE_R": "Under-cab hole R",

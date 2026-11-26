@@ -880,30 +880,6 @@ url = "https://www.reichelt.com/dk/en/shop/product/fuse_5x20mm_8a_slow-blow_215-
 [[items]]
 vendor = "reichelt"
 group = "Mains (230 V)"
-name = "Hard-rubber type F coupler (inline socket), 16 A"
-part = "FREI SSK 3VG SW"
-used_on = "01 (X_COUPLER)"
-need = "1"
-buy = 1
-priority = 1
-price = 9.90
-url = "https://www.reichelt.com/dk/en/shop/product/hard-rubber_socket_250_v_10_16_a-52792"
-
-[[items]]
-vendor = "reichelt"
-group = "Mains (230 V)"
-name = "H05VV-F 3G1.5 flexible cable, black, 5 m"
-part = "H05VV F3G1,5 5M"
-used_on = "01 (inlet → coupler)"
-need = "≈0.6 m"
-buy = 1
-priority = 1
-price = 8.10
-url = "https://www.reichelt.com/dk/en/shop/product/flexible_cable_3_x_1_5_mm_black_5-m_coil-85868"
-
-[[items]]
-vendor = "reichelt"
-group = "Mains (230 V)"
 name = "Mains cord, Schuko plug → IEC C13, 3 × 1.0 mm², 5 m, black"
 part = "GC P0130-S050"
 used_on = "01 (wall → inlet)"
@@ -1564,7 +1540,7 @@ priority = 1
 price_asis = 21.99
 purchased = true
 url = "https://www.amazon.de/dp/B00C24Y4LS"
-note = "1 master + 5 switched + 2 always-on, two-pole switch, surge protection. Set the 8-80 W threshold with the PC idling and shut down (around 20-30 W). About 57 cm long: check it fits the rear-right floor. Coil the spare cable loosely."
+note = "1 master + 5 switched + 2 always-on, two-pole switch, surge protection. Set the 8-80 W threshold with the PC idling and shut down (around 20-30 W). About 57 cm long: check it fits the rear-right floor. Its plug is cut off and the cord wired straight to the C14 inlet and the earth bar (sheet 01, W_STRIP), so there is no coupler: shorten the cord to about 0.6 m."
 
 [[items]]
 vendor = "amazon"
