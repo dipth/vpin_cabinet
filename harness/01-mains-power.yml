@@ -162,7 +162,7 @@ connectors:
 cables:
   C_WALL:
     <<: *molded_cord
-    type: Mains cord, type K/F plug → IEC C13, 3G1.0, 10 A
+    type: Mains cord, Danish type K plug (with earth pin) → IEC C13, 10 A
     length: 2
 
   W_STRIP:

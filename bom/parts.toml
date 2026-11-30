@@ -78,7 +78,7 @@ name = "Reichelt Elektronik"
 country = "Germany"
 site = "https://www.reichelt.com/dk/en/"
 vat = 0.19
-shipping = "DPD to Denmark: €9.95 up to 10 kg, €14.95 up to 20 kg."
+shipping = "€9.95 up to 10 kg, €14.95 up to 20 kg. Bought in phases: the phase 1-2 order is in, with its shipping line below; phase 3 follows as a second order."
 why = "All the power, mains and wiring parts, plus the fans, fan hub and 12 V button lamps, at distributor prices in one parcel. Links go to the Danish store (prices incl. 25 % moms)."
 
 [[vendors]]
@@ -862,7 +862,8 @@ used_on = "01 (X_INLET)"
 need = "1"
 buy = 1
 priority = 1
-price = 9.15
+price_asis = 9.61
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/rack-mount_connector_with_switch_fuse_holder_snap-in-440457"
 note = "Replaces the Schurter KM (out of stock), and is the better fit anyway: it screws on from the front instead of snapping into a thin panel. Screw holes are 40 mm apart like Tukkari's cut-out, but it needs a 27.2 x 58.2 mm hole, so extend Tukkari's ~48 mm cut-out by ~10 mm; the 50 x 65 mm flange covers it. Fuse holder built in: fit a T8A in both L and N. 4.8 mm tabs. Reichelt's title says snap-in; Schurter's datasheet says screw-on."
 [[items]]
@@ -874,20 +875,23 @@ used_on = "01 (X_INLET)"
 need = "2 fitted + 2 spare"
 buy = 4
 priority = 1
-price = 0.85
+price_asis = 0.8925
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/fuse_5x20mm_8a_slow-blow_215-241926"
 
 [[items]]
 vendor = "reichelt"
 group = "Mains (230 V)"
-name = "Mains cord, Schuko plug → IEC C13, 3 × 1.0 mm², 5 m, black"
-part = "GC P0130-S050"
+name = "Mains cord, Danish type K plug → IEC C13, 2 m, black"
+part = "GOOBAY 95732"
 used_on = "01 (wall → inlet)"
 need = "1"
 buy = 1
 priority = 1
-price = 9.95
-url = "https://www.reichelt.com/dk/en/shop/product/power_cord_type_e_f_cee_7_7_to_c13_black_1_00_mm_5_m-299888"
+price_asis = 5.57
+purchased = true
+url = "https://www.reichelt.com/dk/en/shop/product/cold-device_cord_denmark_type_h_2_m_black-225306"
+note = "Must be a Danish type K plug (with the earth pin), not Schuko: a Schuko plug fits a Danish socket but its earth doesn't connect there, which would leave the whole cabinet unearthed. 2 m is the longest type K cord Reichelt has; if your wall socket is further away, buy a longer type K → C13 cord in Denmark rather than adding an extension lead."
 [[items]]
 vendor = "reichelt"
 group = "Mains (230 V)"
@@ -909,20 +913,23 @@ used_on = "01, 08 (PE_BAR)"
 need = "5 ways used"
 buy = 1
 priority = 1
-price = 8.99
+price_asis = 9.44
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/equipotential_bus_bar-60483"
 
 [[items]]
 vendor = "reichelt"
 group = "Protective earth"
-name = "H07V-K 2.5 mm² green-yellow, 25 m"
-part = "H07VK 2,5-25GG"
+name = "H07V-K 2.5 mm² green-yellow, 10 m"
+part = "H07VK 2,5-10GG"
 used_on = "08 (bonding loop + feed)"
 need = "≈13.2 m (routed)"
-buy = 1
+buy = 2
 priority = 1
-price = 18.30
-url = "https://www.reichelt.com/dk/en/shop/product/25_m_jumper_control_litz_wire_st1_-_2_5_mm_green-yellow-69526"
+price_asis = 9.925
+purchased = true
+url = "https://www.reichelt.com/dk/en/shop/product/10_m_jumper_control_litz_wire_st1_-_2_5_mm_green-yellow-69522"
+note = "Two 10 m coils instead of the 25 m one (out of stock). The loop is made of separate runs between bonding points, so no single run needs more than 10 m."
 
 [[items]]
 vendor = "reichelt"
@@ -933,7 +940,8 @@ used_on = "08 (paint-piercing washers)"
 need = "≈15"
 buy = 1
 priority = 1
-price = 3.99
+price_asis = 4.19
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/serrated_lock_washer_external_serration_steel_galvanised_m5_-433615"
 
 [[items]]
@@ -1110,15 +1118,17 @@ url = "https://www.reichelt.com/dk/en/shop/product/stranded_wire_0_5_mm_red_25_m
 [[items]]
 vendor = "reichelt"
 group = "DC wire"
-name = "Stranded wire 0.5 mm², black, 25 m"
-part = "QUAD 23CW025"
+name = "H05V-K 0.5 mm², black, 100 m"
+part = "H05VK 0,5SW-100"
 used_on = "02–05 (small feeds, MX Button chain, GND links, LED GND reference)"
 need = "≈8.9 m"
 buy = 1
 priority = 1
 priority_note = "Phase 1 only uses a few metres, for the button-board ground links."
-price = 8.80
-url = "https://www.reichelt.com/dk/en/shop/product/stranded_wire_0_5_mm_black_25_m_reel-360601"
+price_asis = 19.8
+purchased = true
+url = "https://www.reichelt.com/dk/en/shop/product/h05v-k_1_x_0_5_mm_100_m_black-165116"
+note = "Replaces the 25 m Quadrios reel (out of stock); the only other 0.5 mm² black Reichelt has. Far more than needed, but VDE-approved H05V-K and still cheap."
 
 [[items]]
 vendor = "reichelt"
@@ -1142,21 +1152,23 @@ used_on = "02 (button leads), 05 (lamp leads), 07 (thermistor extension)"
 need = "≈13 m"
 buy = 1
 priority = 1
-price = 3.15
+price_asis = 3.31
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/speaker_cable_2x0_75_mm_brown_20_m_ring-375315"
 
 [[items]]
 vendor = "reichelt"
 group = "Signal and speaker cable"
-name = "Goobay speaker cable 2 × 1.5 mm², 100 % copper, transparent, 10 m"
-part = "GOOBAY 15126"
+name = "Speaker cable 2 × 1.5 mm², copper, transparent, 10 m coil"
+part = "LAT 215-10"
 used_on = "06 (backbox speakers incl. the backbox-side leads, subwoofer), 01 (amp 24 V DC extension)"
 need = "≈9.6 m"
 buy = 2
 priority = 2
-price = 13.00
-url = "https://www.reichelt.com/dk/en/shop/product/loudspeaker_cable_2x1_5mm_10_m_transparent_cu-364174"
-note = "Replaces the Omnitronic reels (€26.04 each). It also beats Amazon.de's 25 m PremiumCord reel (€30.81 with shipping to Denmark), because it rides on the Reichelt shipping. The CSD kit brings its own exciter and shaker leads; routed from the amp on the flipper shelf the exciters need up to ~2.4 m, so extend short pre-cut leads from the second reel. Copper (CU), not CCA (copper-clad aluminium): Reichelt's cheaper Goobay and TME reels are CCA. The insulation is clear, so check polarity by the marked conductor."
+price_asis = 10.4
+purchased = true
+url = "https://www.reichelt.com/dk/en/shop/product/loudspeaker_wire_2_x_1_5_mm_transp_10_m_coil-31748"
+note = "Replaces the Goobay copper reel (out of stock), which replaced the Omnitronic reels (€26.04 each). It also beats Amazon.de's 25 m PremiumCord reel (€30.81 with shipping to Denmark), because it rides on the Reichelt shipping. The CSD kit brings its own exciter and shaker leads; routed from the amp on the flipper shelf the exciters need up to ~2.4 m, so extend short pre-cut leads from the second reel. Copper (CU), not CCA (copper-clad aluminium): Reichelt's cheaper Goobay and TME reels are CCA. The insulation is clear, so check polarity by the marked conductor."
 
 [[items]]
 vendor = "reichelt"
@@ -1167,7 +1179,8 @@ used_on = "02-05, 09"
 need = "≈17"
 buy = 20
 priority = 1
-price = 0.80
+price_asis = 0.8405
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/search/221-415"
 
 [[items]]
@@ -1179,7 +1192,8 @@ used_on = "02, 05, 09, 08 (2 backbox PE disconnects, loop bypass)"
 need = "≈10"
 buy = 12
 priority = 1
-price = 0.55
+price_asis = 0.5775
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/connection_terminal_3-conductor_connection-149799"
 
 [[items]]
@@ -1204,7 +1218,8 @@ used_on = "03–05 (PSU terminals, panel feeds), 08 (bonding loop)"
 need = "≈60"
 buy = 1
 priority = 1
-price = 7.40
+price_asis = 7.77
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/ring_cable_lugs_m4_1_5-2_5_mm_100_pcs-332543"
 
 [[items]]
@@ -1216,7 +1231,8 @@ used_on = "03–05 (fuse block BAT+ and NEG IN studs), 08 (M5 bonding points)"
 need = "≈20"
 buy = 25
 priority = 1
-price = 0.25
+price_asis = 0.2628
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/search/KLAUKE%206305"
 
 [[items]]
@@ -1228,7 +1244,8 @@ used_on = "02, 05 (switch and lamp-holder tabs)"
 need = "≈40"
 buy = 40
 priority = 1
-price = 0.20
+price_asis = 0.21
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/flat_plug_sleeve_fully_insulated_width_6_35_mm_red-231371"
 note = "For the pinball buttons and lamp holders. The two arcade buttons use 4.8 mm tabs instead, listed under Arcade Express. The leaf switches may need solder."
 
@@ -1265,7 +1282,8 @@ used_on = "all"
 need = "1"
 buy = 1
 priority = 1
-price = 10.95
+price_asis = 11.5
+purchased = true
 note = "Your heat gun came with 164 tubes too; keep this box for the larger sizes (IP65 strip joints, speaker leads)."
 url = "https://www.reichelt.com/dk/en/shop/product/heat-shrink_tubing_assortment_box_black_set_of_196-316532"
 
@@ -1278,7 +1296,8 @@ used_on = "07 (FAN_1–3)"
 need = "3"
 buy = 3
 priority = 1
-price = 13.90
+price_asis = 14.6
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/noctua_nf-p12_redux_1700_pwm_case_fan_120_mm-316240"
 note = "The NF-A12x25 PWM is the premium alternative if you want it quieter."
 
@@ -1291,7 +1310,8 @@ used_on = "07 (FAN_HUB)"
 need = "1"
 buy = 1
 priority = 1
-price = 5.40
+price_asis = 5.67
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/arctic_pwm_sharing_hub_-_10-port_hub_for_pwm_fans-412835"
 
 [[items]]
@@ -1303,20 +1323,23 @@ used_on = "07 (2 for FAN_1, 1 each for FAN_2 and FAN_3)"
 need = "4"
 buy = 4
 priority = 1
-price = 10.15
+price_asis = 10.6625
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/delock_extension_cable_pwm_fan_connection_4_pin_100_cm-220125"
 
 [[items]]
 vendor = "reichelt"
 group = "Cooling"
-name = "4-pin PWM fan extension, 60 cm"
-part = "KOLINK 01190"
-used_on = "07 (1 m + 60 cm for FAN_2 and FAN_3)"
+name = "4-pin PWM fan extension, 70 cm"
+part = "DELOCK 85363"
+used_on = "07 (1 m + 70 cm for FAN_2 and FAN_3)"
 need = "2"
 buy = 2
 priority = 1
-price = 4.90
-url = "https://www.reichelt.com/dk/en/shop/product/kolink_4-pin_pwm_extension_60_cm_black-414196"
+price_asis = 7.405
+purchased = true
+url = "https://www.reichelt.com/dk/en/shop/product/delock_extension_cable_pwm_fan_connection_4_pin_70_cm-220124"
+note = "Replaces the Kolink 60 cm (out of stock); 10 cm longer does no harm."
 
 [[items]]
 vendor = "reichelt"
@@ -1340,7 +1363,8 @@ used_on = "02 (Dude's Cab), 06 (sound card), both on the real-mech shelves"
 need = "2"
 buy = 2
 priority = 1
-price = 3.16
+price_asis = 3.32
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/extension_usb_2_0_type-a_male_usb_2_0_type-a_female_2_m_trans-164845"
 note = "Routed, the Dude's Cab is ~1.8 m and the sound card ~2.1 m from the PC. Extends your 1.5 m USB-A → C cable and the CSD sound card's USB lead. A plain extension is fine; still no hub."
 
@@ -1353,7 +1377,8 @@ used_on = "06 (X_BB_SPK, in the backbox floor)"
 need = "1"
 buy = 1
 priority = 2
-price = 2.2
+price_asis = 2.31
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/search/NL4MPXX"
 note = "Both backbox speakers on one plug: left on 1+/1-, right on 2+/2-."
 
@@ -1366,7 +1391,8 @@ used_on = "06 (X_BB_SPK, on the cable from the amp)"
 need = "1"
 buy = 1
 priority = 2
-price = 5.75
+price_asis = 6.04
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/search/NL4FXX-W-S"
 note = "Screw terminals, no tools. Sleeve the two speaker pairs together with heat-shrink so the strain relief grips them."
 
@@ -1379,7 +1405,8 @@ used_on = "01 (inlet tabs), 06 (speakON socket tabs)"
 need = "≈8"
 buy = 12
 priority = 1
-price = 0.18
+price_asis = 0.18917
+purchased = true
 url = "https://www.reichelt.com/dk/en/shop/search/VT%20IFSH-B-4%2C75"
 
 [[items]]
@@ -1394,6 +1421,20 @@ priority = 3
 price = 1.99
 url = "https://www.reichelt.com/dk/en/shop/search/HSTXT60"
 note = "Solder cups, rated 30 A. The socket goes on the cabinet side, so its contacts stay shrouded when unplugged. The third pair is for a future topper feed."
+
+[[items]]
+vendor = "reichelt"
+group = "Shipping"
+name = "Shipping, paid order (phases 1-2)"
+part = "GLS, order I-146263"
+used_on = "Delivery"
+need = "1"
+buy = 1
+priority = 1
+price_asis = 9.95
+purchased = true
+url = ""
+note = "As paid, incl. 25 % VAT. The phase 3 parts will be a second Reichelt order with its own shipping."
 
 # ---------------------------------------------------------------------------
 # Marina-Shop / Alphacool
