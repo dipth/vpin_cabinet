@@ -907,7 +907,7 @@ note = "One per Mean Well, each on its own switched outlet: replaces the distrib
 [[items]]
 vendor = "reichelt"
 group = "Protective earth"
-name = "Equipotential bonding bar, 7 terminals"
+name = "Equipotential bonding bar, 7 + 2 large terminals"
 part = "EL PAS 01"
 used_on = "01, 08 (PE_BAR)"
 need = "5 ways used"
@@ -922,14 +922,14 @@ vendor = "reichelt"
 group = "Protective earth"
 name = "H07V-K 2.5 mm² green-yellow, 10 m"
 part = "H07VK 2,5-10GG"
-used_on = "08 (bonding loop + feed)"
-need = "≈13.2 m (routed)"
+used_on = "08 (cabinet + backbox loops, feed)"
+need = "≈12.1 m (routed)"
 buy = 2
 priority = 1
 price_asis = 9.925
 purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/10_m_jumper_control_litz_wire_st1_-_2_5_mm_green-yellow-69522"
-note = "Two 10 m coils instead of the 25 m one (out of stock). The loop is made of separate runs between bonding points, so no single run needs more than 10 m."
+note = "Two 10 m coils instead of the 25 m one (out of stock). The loops are made of separate runs between bonding points, so no single run needs more than 10 m."
 
 [[items]]
 vendor = "reichelt"
@@ -1214,7 +1214,7 @@ vendor = "reichelt"
 group = "Terminals and small parts"
 name = "Insulated ring lugs M4, 1.5–2.5 mm² (100)"
 part = "QUAD 22C446"
-used_on = "03–05 (PSU terminals, panel feeds), 08 (bonding loop)"
+used_on = "03–05 (PSU terminals, panel feeds), 08 (bonding loops)"
 need = "≈60"
 buy = 1
 priority = 1
@@ -1581,7 +1581,7 @@ priority = 1
 price_asis = 21.99
 purchased = true
 url = "https://www.amazon.de/dp/B00C24Y4LS"
-note = "1 master + 5 switched + 2 always-on, two-pole switch, surge protection. Set the 8-80 W threshold with the PC idling and shut down (around 20-30 W). About 57 cm long: check it fits the rear-right floor. Its plug is cut off and the cord wired straight to the C14 inlet and the earth bar (sheet 01, W_STRIP), so there is no coupler: shorten the cord to about 0.6 m."
+note = "1 master + 5 switched + 2 always-on, two-pole switch, surge protection. Set the 8-80 W threshold with the PC idling and shut down (around 20-30 W). About 57 cm long: check it fits the rear-right floor. Its plug is cut off and the cord wired straight to the C14 inlet (sheet 01, W_STRIP), through the M20 gland of the printed inlet cover, with its PE core on a piggyback spade on the inlet's PE tab. There is no coupler: shorten the cord to about 0.6 m."
 
 [[items]]
 vendor = "amazon"
@@ -2029,6 +2029,14 @@ url = "https://www.pinballatelier.com/en/over"
 # ---------------------------------------------------------------------------
 # 3D prints — printed yourself, so no shop and no price
 # ---------------------------------------------------------------------------
+
+[[prints]]
+name = "C14 inlet cover with cable glands (Schurter 6765)"
+source = "Your own design (3d prints/misc/c14_cover_glands.py)"
+used_on = "01 (X_INLET)"
+need = "1"
+priority = 1
+note = "Covers the inlet's 230 V tabs. The strip cord enters through an M20 gland and the PE feed to the earth bar leaves through an M12 gland (both from the Gorffy gland kit). Before printing, set its inside depth (INNER_H) to the inlet plus receptacles plus about 15 mm. Needs a 4.8 mm piggyback spade for the PE tab."
 
 [[prints]]
 name = "Support button: holds the MX Button behind a cabinet flipper button"

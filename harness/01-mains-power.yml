@@ -5,13 +5,13 @@ metadata:
     PC, amp and the three Mean Well DC supplies (5 V, 12 V, 24 V). Each Mean
     Well has its own switched outlet and a moulded Schuko cord, so the only
     field-wired 230 V is the strip's own cord (plug cut off) on the inlet
-    tabs and the earth bar, and the three cord ends in the PSU terminal
+    tabs, under a printed cover, and the three cord ends in the PSU terminal
     blocks. There is no distribution box and no coupler.
   notes: >-
     REMOVABLE BACKBOX: no field wiring goes up the neck. The backglass cord and
     the DMD's USB-C power cable are moulded cables that unplug at the monitors; keep the
     DMD's USB-C charger in the cabinet so only its thin cable crosses.<br/>
-    BUILD PHASES: the inlet, strip, earth bar and moulded cords are
+    BUILD PHASES: the inlet, its printed cover, strip, earth bar and moulded cords are
     phase 1. The three Mean Well PSUs and their cords are phase 3: until then
     SWITCHED 1-3 stay free.<br/>
     DENMARK: 230 V / 50 Hz. Wall socket must be on an HPFI/RCD-protected
@@ -31,8 +31,8 @@ metadata:
     CABLE LANE 1 (mains): 230 V runs only in the rear floor tray, along the rear
     wall under the strip. The PSU cords leave it straight into the two rear
     corners. Never share a tray with LED data, speaker, toy or button wiring.<br/>
-    PE BONDING: all touchable metal is bonded in one closed loop that starts
-    and ends at this earth bar - see sheet 08.<br/>
+    PE BONDING: all touchable metal is bonded in two closed loops (cabinet
+    and backbox) that each start and end at this earth bar - see sheet 08.<br/>
     EXPOSED 230 V: the three PSU terminal blocks are the last touchable mains
     points in the cabinet. Fit a Mean Well TBC-09 clip-on cover on the two
     RSP-320s and a printed cover on the RSP-500 (TBC-09 does not fit it), use
@@ -61,23 +61,32 @@ connectors:
       Mounted in Tukkari's inlet cut-out: extend it to 27.2 x 58.2 mm (screw
       holes stay 40 mm apart).<br/>
       Fuses: T8A H (slow-blow, ceramic, 250 V) 5x20 mm in BOTH L and N, since
-      Danish plugs are reversible.
+      Danish plugs are reversible.<br/>
+      COVER: a printed cover screws over the back of the inlet (3d prints/misc,
+      c14_cover_glands.py). The strip cord enters through an M20 gland and the
+      PE feed leaves through an M12 gland; the glands are the strain relief.
+      Set the cover's inside depth from the real inlet + receptacles before
+      printing.<br/>
+      PE TAB: a 4.8 mm piggyback spade carries two wires, the strip cord's PE
+      core and the feed to the earth bar.
     additional_components:
       - type: Fuse 5x20 mm T8A H 250 V ceramic (2 fitted + 2 spare)
         qty: 4
-      - type: Rubber boot / terminal cover for inlet tabs
+      - type: Printed inlet cover with M20 + M12 cable glands (locknuts inside)
+        qty: 1
+      - type: Piggyback spade 4.8 mm (male + female), on the PE tab
         qty: 1
 
   PE_BAR:
-    type: PE earth bar, brass, 4-way, insulated mounting
+    type: PE earth bar, 7 + 2 large terminals, insulated mounting
     subtype: cabinet floor, centre-rear (near the inlet)
     bgcolor: "#ffd6d6"
     bgcolor_title: "#ff9e9e"
-    pinlabels: [FEED (inlet PE), LOOP OUT, LOOP RETURN, STRIP PE, SPARE]
+    pinlabels: [FEED (inlet PE), CAB OUT, CAB RETURN, BB OUT, BB RETURN, SPARE, SPARE]
     notes: >-
-      Start and finish of the protective-earth bonding loop (sheet 08), and the
-      PE star point: the inlet's PE tab carries ONE wire, to this bar, and the
-      strip cord's PE core ends here too.
+      Start and finish of both protective-earth bonding loops (sheet 08). Its
+      only link to mains earth is the feed from the inlet's PE tab, which
+      leaves the inlet cover through the M12 gland.
 
   STRIP:
     type: Master/slave power strip
@@ -172,19 +181,16 @@ cables:
     additional_components:
       - type: Fully insulated 4.8 mm receptacle 1.5-2.5 mm2 (L and N, inlet end)
         qty: 2
-      - type: Insulated ring lug 1.5-2.5 mm2 (PE, earth bar end)
-        qty: 1
-      - type: P-clip strain relief on the outer sheath, near the inlet
-        qty: 1
     notes: >-
       Cut the plug off and shorten the cord to this length, leaving enough slack
-      to lift the strip out. Brown (L) and blue (N) go on the inlet's L and N
-      tabs; L/N polarity does not matter (reversible plugs, double-pole
-      switch). The green/yellow PE core goes to the earth bar, not the inlet,
-      so each inlet tab carries exactly one wire. Strip the PE core about 2 cm
-      longer than L and N so it is the last to tear free. Clamp the outer
-      sheath to the floor with a P-clip a few cm from the inlet, so a tug on the
-      strip never pulls on the crimps.
+      to lift the strip out. Thread it through the cover's M20 gland before
+      crimping, and strip the sheath only inside the cover. Brown (L) and blue
+      (N) go on the inlet's L and N tabs; L/N polarity does not matter
+      (reversible plugs, double-pole switch). The green/yellow PE core is
+      crimped into the 4.8 mm piggyback spade on the inlet's PE tab (heat-shrink
+      over its bare barrel). Leave the PE core about 2 cm longer than L and N
+      so it is the last to tear free. Tighten the gland on the sheath, so a tug
+      on the strip never pulls on the crimps.
 
   W_PE_FEED:
     type: PE bond wire, H07V-K
@@ -193,9 +199,9 @@ cables:
     wirecount: 1
     colors: [GNYE]
     length: 0.5
-    notes: Inlet PE tab → earth bar. It is the only wire on that tab; the strip cord's PE ends at the bar.
+    notes: Inlet PE tab → earth bar. Its receptacle goes on the piggyback spade's male tab; it leaves the inlet cover through the M12 gland.
     additional_components:
-      - type: Fully insulated 4.8 mm receptacle (inlet end)
+      - type: Fully insulated 4.8 mm receptacle (inlet end, on the piggyback)
         qty: 1
       - type: Insulated ring terminal 2.5 mm2 (bar end)
         qty: 1
@@ -259,8 +265,8 @@ connections:
   - - X_INLET: [L, N]
     - W_STRIP: [1-2]
     - STRIP: [CORD, CORD]
-  # the PE core of the same cord ends at the earth bar, not the inlet tab
-  - - PE_BAR: [STRIP PE]
+  # the PE core of the same cord goes on the inlet's PE tab (piggyback spade)
+  - - X_INLET: [PE]
     - W_STRIP: [3]
     - STRIP: [CORD]
 

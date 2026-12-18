@@ -27,9 +27,10 @@ CHANGES = [
         "negative buses are bonded with 2.5 mm² so both BUNNY boards share one toy ground.",
     ),
     (
-        "Inlet earth: one wire per PE tab.",
-        "The inlet's PE tab takes only the feed to the earth bar, and the strip cord's PE "
-        "core ends at the bar.",
+        "Inlet earth: piggyback spade on the PE tab, under a printed cover.",
+        "The strip cord enters a printed inlet cover through an M20 gland, so its PE core "
+        "lands on the inlet's PE tab via a 4.8 mm piggyback spade; the feed to the earth "
+        "bar plugs onto the piggyback and leaves through an M12 gland.",
     ),
     (
         "Real mechs on the Tukkari real-mech add-on.",

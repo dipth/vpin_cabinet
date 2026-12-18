@@ -1,16 +1,19 @@
 metadata:
-  title: 08 - Protective earth bonding loop
+  title: 08 - Protective earth bonding loops
   description: >-
-    Every touchable metal part is bonded in ONE continuous loop of 2.5 mm2
-    green/yellow wire: out of the earth bar, around the cabinet, up through the
-    backbox and back to the bar. Because it is a closed loop rather than a
-    chain, a single broken joint still leaves every part earthed from the other
+    Every touchable metal part is bonded in one of TWO closed loops of 2.5 mm2
+    green/yellow wire, each with its own out and return terminal on the earth
+    bar: the CABINET loop runs around the cabinet (legs, lockbar clamps,
+    coin door, plunger), the BACKBOX loop runs up through the hinges and the
+    speaker/DMD panel. Because each is a closed loop rather than a chain, a
+    single broken joint still leaves every part earthed from the other
     direction. The earth bar is fed from the C14 inlet's PE tab (sheet 01).
   notes: >-
-    REMOVABLE BACKBOX: the backbox leg of the loop passes through two WAGO
-    221-413 splices on the backbox floor. Open both to lift the backbox off: the
-    loop then becomes two spurs from the earth bar, so every cabinet part stays
-    bonded. Re-test the whole loop after refitting the backbox.<br/>
+    REMOVABLE BACKBOX: the backbox loop passes through two WAGO 221-413
+    splices on the backbox floor. Open both to lift the backbox off: the
+    backbox loop then becomes two spurs from the bar to the hinges, and the
+    cabinet loop is untouched and stays a closed loop. Re-test the backbox loop
+    after refitting the backbox.<br/>
     BUILD PHASES: build the whole loop in phase 1. Until the shooter goes in
     (phase 2), close its gap with a WAGO 221-413, as for an omitted part.<br/>
     CABLE LANE: the earth loop carries no signal and may share any tray.<br/>
@@ -34,8 +37,13 @@ metadata:
     PRIORITY (expect a good bond, bond these first): coin door frame, the four
     leg brackets, backbox hinges, plunger housing, speaker/DMD panel - their
     hardware is usually bare zinc.<br/>
-    STATIC ONLY (grey boxes, bond if they measure): side rails and the lockbar
-    clamps. Powder coat may defeat them and neither can become live.<br/>
+    STATIC ONLY (grey boxes, bond if they measure): the lockbar clamps. Powder
+    coat may defeat them and they cannot become live.<br/>
+    SIDE RAILS ARE NOT BONDED: they sit on the outside of the cabinet, and no
+    conductor inside can reach them. Their only contacts with other metal are
+    the lockbar (earthed through its clamps) and, across a narrow gap, the
+    backbox hinges (in the backbox loop), so every path that could energise
+    a rail already leads to earth.<br/>
     GETTING A GOOD JOINT WITHOUT SCRAPING THE SHOW SURFACE: bond to bare
     hardware (bracket nuts, frame studs, fixing screws) rather than the visible
     face, and use paint-piercing serrated (star) washers, which bite through
@@ -43,10 +51,12 @@ metadata:
     the paint over the finished joint.<br/>
     TWO RING TERMINALS PER PART (loop in + loop out) under one screw, never more
     than two, always with a star washer.<br/>
-    TEST: because it is a loop, a single bad joint will not show up as a dead
-    part, so re-test the whole loop after any work that disturbs a bonding
-    screw.<br/>
-    Total wire: about 13.2 m of 2.5 mm2 green/yellow (routed), plus ~28 ring terminals.<br/>
+    TEST: because each is a loop, a single bad joint will not show up as a
+    dead part. To test a loop on its own, lift its RETURN wire off the bar and
+    measure bar → that wire's ring: it should read the same few tenths of an
+    ohm as the whole run. Refit it, then re-test after any work that disturbs a
+    bonding screw.<br/>
+    Total wire: about 12.1 m of 2.5 mm2 green/yellow (routed), plus ~26 ring terminals.<br/>
     Keep logic ground off this loop: mount The BRAIN and the POTAR on nylon
     standoffs (sheets 02 and 05).
 
@@ -61,15 +71,17 @@ connectors:
     pinlabels: [PE]
 
   PE_BAR:
-    type: PE earth bar, brass, 4-way, insulated mounting
+    type: PE earth bar, 7 + 2 large terminals, insulated mounting
     subtype: cabinet floor, centre-rear (near the inlet)
     bgcolor: "#ffd6d6"
     bgcolor_title: "#ff9e9e"
-    pinlabels: [FEED (inlet PE), LOOP OUT, LOOP RETURN, STRIP PE, SPARE]
+    pinlabels: [FEED (inlet PE), CAB OUT, CAB RETURN, BB OUT, BB RETURN, SPARE, SPARE]
     notes: >-
-      Start and finish of the bonding loop. STRIP PE takes the PE core of the
-      strip's cord (sheet 01), so the inlet's PE tab carries only one wire. One conductor per
-      clamp. Mark the bar with the earth symbol.
+      Start and finish of both bonding loops. The strip cord's PE core stays at
+      the inlet (sheet 01), so FEED is the bar's only link to mains earth. One
+      conductor per clamp; use the seven small terminals (the two large ones
+      are for heavier earth wire and stay free). Mark the bar with the earth
+      symbol.
 
   COIN_DOOR_FRAME:
     type: Coin door metal frame
@@ -103,20 +115,6 @@ connectors:
     <<: *leg
     type: Metal leg + leg bracket, rear right
 
-  SIDE_RAIL_L: &side_rail
-    type: Metal side rail, left
-    subtype: "STATIC ONLY: bond if it measures, otherwise omit"
-    bgcolor: "#f4f4f4"
-    pinlabels: [PE lug]
-    notes: >-
-      Powder coated and cannot become live, so this bond is purely a static
-      path. Try a fixing screw with a star washer from inside. If it will not
-      come below 0.3 ohm, leave the rail out of the loop and join its two loop
-      wires together instead.
-  SIDE_RAIL_R:
-    <<: *side_rail
-    type: Metal side rail, right
-
   CLAMP_L: &lockbar_clamp
     type: Lockbar clamp, left (fixed to the cabinet)
     subtype: "STATIC ONLY: in the loop, carries the lockbar's bond"
@@ -141,7 +139,11 @@ connectors:
       earth pin to lockbar, lifting and refitting the bar several times. Below
       0.3 ohm every time and it stays. If it is erratic, enlarge the bare
       contact patches - or simply accept the lockbar as unbonded, which is a
-      legitimate choice here.
+      legitimate choice here.<br/>
+      MEASURED (2026-12-18): powder coat filed off both hooks; with the bar
+      fitted, left clamp → bar → right clamp reads 0.1 ohm on the 200 ohm
+      range, test leads included. Still to do once the loop is wired: the plug earth pin
+      → lockbar reading, lifting and refitting the bar.
 
   PLUNGER:
     type: Stern shooter assembly (metal housing)
@@ -187,9 +189,10 @@ cables:
     wirecount: 1
     colors: [GNYE]
     length: 0.6
-    notes: From the inlet PE tab (sheet 01). It is the only wire on that tab; the strip cord's PE ends at the bar.
+    notes: From the inlet PE tab (sheet 01), via a piggyback spade it shares with the strip cord's PE core; leaves the inlet cover through the M12 gland.
 
-  W_PE_01: &pe_bond
+  # cabinet loop
+  W_PE_C01: &pe_bond
     type: PE loop wire, H07V-K
     gauge: 2.5 mm2
     show_equiv: true
@@ -201,54 +204,57 @@ cables:
         qty: 2
       - type: Paint-piercing serrated (star) washer M4/M5
         qty: 1
-  W_PE_02:
+  W_PE_C02:
     <<: *pe_bond
-    length: 1.5
-  W_PE_03:
-    <<: *pe_bond
-    length: 0.9
-  W_PE_04:
+    length: 1.8
+    notes: Rear-left leg along the left wall to the left lockbar clamp.
+  W_PE_C03:
     <<: *pe_bond
     length: 0.5
-  W_PE_05:
+  W_PE_C04:
     <<: *pe_bond
     length: 0.6
-  W_PE_06:
+  W_PE_C05:
     <<: *pe_bond
     length: 0.6
-  W_PE_07:
+  W_PE_C06:
     <<: *pe_bond
     length: 0.5
-  W_PE_08:
+  W_PE_C07:
     <<: *pe_bond
     length: 0.3
-  W_PE_09:
+  W_PE_C08:
     <<: *pe_bond
-    length: 0.9
-  W_PE_10:
+    length: 1.8
+    notes: Right lockbar clamp along the right wall to the rear-right leg.
+  W_PE_C09:
     <<: *pe_bond
-    length: 1.6
-  W_PE_11:
+    length: 0.4
+    notes: Cabinet loop return to the earth bar. This wire is what makes a single broken joint harmless.
+
+  # backbox loop
+  W_PE_B01:
     <<: *pe_bond
     length: 1.2
-  W_PE_12:
+    notes: Earth bar up the rear-right corner to the right hinge.
+  W_PE_B02:
     <<: *pe_bond
     length: 0.4
     notes: Up the backbox neck to the backbox-floor splice. Leave slack for the backbox to tilt on its hinges.
-  W_PE_12B:
+  W_PE_B02B:
     <<: *pe_bond
     length: 0.4
-  W_PE_13:
+  W_PE_B03:
     <<: *pe_bond
     length: 0.4
-  W_PE_13B:
+  W_PE_B03B:
     <<: *pe_bond
     length: 0.4
     notes: From the backbox-floor splice back down the neck. Leave slack for the backbox to tilt.
-  W_PE_14:
+  W_PE_B04:
     <<: *pe_bond
     length: 1.6
-    notes: Loop return to the earth bar. This wire is what makes a single broken joint harmless.
+    notes: Backbox loop return to the earth bar.
 
 
 connections:
@@ -256,59 +262,55 @@ connections:
     - W_PE_FEED: [1]
     - PE_BAR: [FEED (inlet PE)]
 
-  # PE bonding: one closed loop, bar → rear-left → left side → front → right
-  # side → rear-right → backbox → back to the bar.
-  - - X_INLET: [PE]
-    - W_PE_FEED: [1]
-    - PE_BAR: [FEED (inlet PE)]
-  - - PE_BAR: [LOOP OUT]
-    - W_PE_01: [1]
+  # CABINET loop: bar → rear-left leg → left clamp → front → right clamp →
+  # rear-right leg → bar. The side rails are not bonded (see notes).
+  - - PE_BAR: [CAB OUT]
+    - W_PE_C01: [1]
     - LEG_RL: [PE lug]
   - - LEG_RL: [PE lug]
-    - W_PE_02: [1]
-    - SIDE_RAIL_L: [PE lug]
-  - - SIDE_RAIL_L: [PE lug]
-    - W_PE_03: [1]
+    - W_PE_C02: [1]
     - CLAMP_L: [PE lug]
   - - CLAMP_L: [PE lug]
-    - W_PE_04: [1]
+    - W_PE_C03: [1]
     - LEG_FL: [PE lug]
   - - LEG_FL: [PE lug]
-    - W_PE_05: [1]
+    - W_PE_C04: [1]
     - COIN_DOOR_FRAME: [PE lug]
   - - COIN_DOOR_FRAME: [PE lug]
-    - W_PE_06: [1]
+    - W_PE_C05: [1]
     - LEG_FR: [PE lug]
   - - LEG_FR: [PE lug]
-    - W_PE_07: [1]
+    - W_PE_C06: [1]
     - PLUNGER: [PE lug]
   - - PLUNGER: [PE lug]
-    - W_PE_08: [1]
+    - W_PE_C07: [1]
     - CLAMP_R: [PE lug]
   - - CLAMP_R: [PE lug]
-    - W_PE_09: [1]
-    - SIDE_RAIL_R: [PE lug]
-  - - SIDE_RAIL_R: [PE lug]
-    - W_PE_10: [1]
+    - W_PE_C08: [1]
     - LEG_RR: [PE lug]
   - - LEG_RR: [PE lug]
-    - W_PE_11: [1]
+    - W_PE_C09: [1]
+    - PE_BAR: [CAB RETURN]
+
+  # BACKBOX loop: bar → right hinge → backbox → left hinge → bar.
+  - - PE_BAR: [BB OUT]
+    - W_PE_B01: [1]
     - HINGE_R: [PE lug]
   - - HINGE_R: [PE lug]
-    - W_PE_12: [1]
+    - W_PE_B02: [1]
     - X_PE_BB_R
   - - X_PE_BB_R
-    - W_PE_12B: [1]
+    - W_PE_B02B: [1]
     - SPEAKER_DMD_PANEL: [PE lug]
   - - SPEAKER_DMD_PANEL: [PE lug]
-    - W_PE_13: [1]
+    - W_PE_B03: [1]
     - X_PE_BB_L
   - - X_PE_BB_L
-    - W_PE_13B: [1]
+    - W_PE_B03B: [1]
     - HINGE_L: [PE lug]
   - - HINGE_L: [PE lug]
-    - W_PE_14: [1]
-    - PE_BAR: [LOOP RETURN]
+    - W_PE_B04: [1]
+    - PE_BAR: [BB RETURN]
 
   # the lockbar earths through its clamps: metal-to-metal, no wire
   - - CLAMP_L: [PE lug]

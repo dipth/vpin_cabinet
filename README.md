@@ -53,14 +53,14 @@ Tooling notes:
 
 | File | Contents |
 | --- | --- |
-| `01-mains-power.yml` | Wall → switched/fused C14 inlet → master/slave strip → displays, PC, amp, and the 5 V / 12 V / 24 V Mean Wells, each on its own switched outlet. Feeds the earth bar. |
+| `01-mains-power.yml` | Wall → switched/fused C14 inlet → master/slave strip → displays, PC, amp, and the 5 V / 12 V / 24 V Mean Wells, each on its own switched outlet. The inlet sits under a printed cover with cable glands and feeds the earth bar. |
 | `02-inputs.yml` | Super Dude's Cab inputs: 4 Button Boards, all buttons (incl. front Return / Exit), lockbar Fire, under-cab cluster, coin door leaf switches, tilt bob, The BRAIN, POTAR plunger, PC power button, USB. |
 | `03-playfield-leds.yml` | One 5 V supply → 12-way fuse block → 6× HD 16x16 backboard panels and the left/right zones (MX Flash + side strip). MX OUT 1-5. LED ground reference. |
 | `04-cabinet-backbox-leds.yml` | Same 5 V block: MX Button chain (flippers, magnas, Fire), under-cab U-run, backbox speaker rings and behind-backbox inverted U. MX OUT 6-8. |
 | `05-toy-power-bunny.yml` | 12 V and 24 V Mean Wells and fuse blocks, the two BUNNY boards, and the 12 V toys: button lamps, gear motor, shaker motor, alarm bell, Perspex lights on the coin door interlock. |
 | `06-audio-video-usb.yml` | GPU → OLED / backglass / DMD, USB 7.1 sound card → CSD SSF amp → 4 exciters, shaker, backbox speakers, subwoofer. |
 | `07-cooling.yml` | 3× PWM fans on a SATA-powered hub, speed set by the motherboard from a thermistor inside the cabinet. |
-| `08-pe-bonding.yml` | The protective-earth loop: coin door, 4 legs, side rails, lockbar clamps, plunger, backbox hinges and speaker/DMD panel. Verify-or-omit per part. |
+| `08-pe-bonding.yml` | The protective-earth loops: a cabinet loop (coin door, 4 legs, lockbar clamps, plunger) and a backbox loop (hinges, speaker/DMD panel). Verify-or-omit per part. |
 | `09-real-mech-coils.yml` | The real mechs on the Tukkari real-mech add-on, all 24 V on BUNNY 1: flippers, slingshots, two rows of three pop bumpers, chimes, shell bells, knocker. Shelf quick-connects. |
 
 Parts that appear on several sheets (Super Dude's Cab, PC, the fuse blocks, BUNNY 1) show
@@ -91,7 +91,7 @@ start.
 
 | Phase | What it gets you | Sheets |
 | --- | --- | --- |
-| **1 · Must have** | A playable, safe cabinet on the OLED: flipper and magna buttons, Start, Launch Ball, Exit, the under-cab cluster with the PC power button, cooling, the mains inlet and strip, the full earth loop, all cable trays, and the coin door and playfield glass (they keep the cats out of the cabinet and off the OLED) | 01 (inlet, strip, earth bar), 02 (most inputs), 07 (fans), 08 |
+| **1 · Must have** | A playable, safe cabinet on the OLED: flipper and magna buttons, Start, Launch Ball, Exit, the under-cab cluster with the PC power button, cooling, the mains inlet and strip, both earth loops, all cable trays, and the coin door and playfield glass (they keep the cats out of the cabinet and off the OLED) | 01 (inlet, strip, earth bar), 02 (most inputs), 07 (fans), 08 |
 | **2 · Should have** | The full experience: backglass and DMD, SSF sound, the plunger, tilt, Fire, Return, and the coin switches with The BRAIN | 02 (the rest), 06, 07 (thermistor) |
 | **3 · Later** | The light show and the real mechs: the three Mean Well supplies and fuse blocks, both BUNNY boards, HD backboard, MX Flash, side, under-cab and backbox strips, speaker rings, MX Buttons, button lamps, flippers, slings, pop bumpers, chimes, bells, knocker, motors and trim | 01 (PSU cords), 03, 04, 05, 09 |
 
@@ -100,7 +100,7 @@ Things to know when building in phases:
   through its speakers over HDMI.
 - **No backglass or DMD yet:** VPX can show the score display on the playfield
   screen for most tables.
-- **Earth loop:** until the shooter is fitted, close its gap in the loop with a
+- **Earth loops:** until the shooter is fitted, close its gap in the cabinet loop with a
   WAGO 221-413, the same way as for an omitted part.
 - **Fans:** until the phase 2 thermistor is in, run the fan curve from the CPU
   temperature.
@@ -145,7 +145,7 @@ flowchart LR
 - Danish type K and Schuko type F plugs are **reversible**, so the inlet switch
   must be **double-pole** and both L and N are treated as live.
 - Field-wired 230 V is limited to the power strip's own cord (plug cut off, wired
-  to the inlet tabs and the earth bar) and the cut ends of
+  to the inlet tabs under a printed cover, entering through a cable gland) and the cut ends of
   three moulded Schuko cords in the Mean Well terminal blocks (under terminal
   covers). There is no distribution box: each Mean Well has its own switched
   outlet. Everything else plugs in with moulded, CE-marked cords.
@@ -156,17 +156,21 @@ flowchart LR
   outlet is used; powering the DMD from a PC USB-C port would free one.
 - Set the PC BIOS to *Restore on AC power loss = Power On* so the main switch
   starts the whole cabinet. The under-cab button then gives a proper PC shutdown.
-- **PE bonding (sheet 08):** all touchable metal is bonded in **one closed
-  loop** of 2.5 mm² green/yellow wire that leaves the earth bar, runs around
-  the cabinet and through the backbox, and returns to the bar. A loop rather
-  than a chain means one broken joint still leaves every part earthed from the
-  other direction, which a plain daisy chain cannot do. Order: bar → rear-left
-  leg → left rail → left lockbar clamp → front-left leg → coin door →
-  front-right leg → plunger → right lockbar clamp → right rail → rear-right leg
-  → right hinge → speaker/DMD panel → left hinge → bar. About 13 m of wire (routed) and
-  ~28 ring terminals, two per part under one screw with a serrated washer.
+- **PE bonding (sheet 08):** all touchable metal is bonded in **two closed
+  loops** of 2.5 mm² green/yellow wire, each with its own out and return
+  terminal on the earth bar. A loop rather than a chain means one broken joint
+  still leaves every part earthed from the other direction, which a plain
+  daisy chain cannot do. Splitting it in two keeps the cabinet loop closed
+  while the backbox is off, and lets you test each loop on its own.
+  - **Cabinet loop:** bar → rear-left leg → left lockbar clamp → front-left
+    leg → coin door → front-right leg → plunger → right lockbar clamp →
+    rear-right leg → bar.
+  - **Backbox loop:** bar → right hinge → speaker/DMD panel → left hinge → bar.
+
+  About 12.1 m of wire (routed) and ~26 ring terminals, two per part under one
+  screw with a serrated washer.
   Scrape powder coat back to bare metal under each terminal.
-- **The lockbar has no bond wire.** Both of its clamps are in the loop, and the
+- **The lockbar has no bond wire.** Both of its clamps are in the cabinet loop, and the
   bar earths through metal-to-metal contact when it drops in, so there is
   nothing to unplug when you lift it. This must be **confirmed by measurement**
   (see below), since powder coat on the clamp jaws can spoil the contact.
@@ -189,7 +193,8 @@ or a ferruled butt splice) so the ring stays closed.
 | Part | Expect | Why |
 | --- | --- | --- |
 | Coin door frame, 4 leg brackets, hinges, plunger housing, speaker/DMD panel | **Priority bond** | Their hardware (studs, bracket nuts, fixings) is usually bare zinc |
-| Side rails, lockbar (via clamps) | **Static only** — bond if it measures | Powder coated, and neither can become live |
+| Lockbar (via clamps) | **Static only** — bond if it measures | Powder coated, and cannot become live |
+| Side rails | **Not bonded** | Outside the cabinet, out of reach of any conductor inside; they only touch the lockbar (earthed via its clamps) and, across a narrow gap, the backbox hinges (earthed in the backbox loop) |
 
 Powder coat is not insulation: it chips, and edges, holes and fixings are often
 bare. Equally, don't assume a coated part is isolated. To get a good joint
@@ -499,23 +504,24 @@ the backbox; nothing field-wired is cut or unscrewed.
 | Speaker rings (F11) and behind-backbox strip (F12) | Two XT60s, socket on the cabinet side; label them | 04 |
 | Knocker (24 V) and alarm bell (12 V) | One 4-pin pluggable terminal block, socket on the cabinet side | 05, 09 |
 | MX OUT 8 LED data | JST-SM 3-pin, data on the middle pin, two spare pins | 04 |
-| Earth loop | Two WAGO 221-413 splices; the loop becomes two spurs, so the cabinet stays bonded | 08 |
+| Backbox earth loop | Two WAGO 221-413 splices; the backbox loop becomes two spurs to the hinges, and the cabinet loop is not touched | 08 |
 
 - Make the neck opening big enough for the plugs that come back through it
   (speakON, IEC C13, DisplayPort/HDMI), or leave those cables lying on the
   cabinet while the backbox is off.
 - A future topper fits the same pattern: the spare XT60 for its power and a
   spare pin on the data plug. There are no beacons, so the backbox top stays clean.
-- Re-test the earth loop after refitting the backbox (sheet 08).
+- Re-test the backbox earth loop after refitting the backbox (sheet 08).
 
 ## Safety checklist before first power-up
 
 - [ ] Terminal covers fitted on all three PSUs (TBC-09 on the RSP-320s, a printed one on the RSP-500), FG wired to PE, each cord P-clipped within 5 cm. The RSPs are universal input, so there is no 115/230 V selector to set.
 - [ ] Inlet fuses T8A H fitted in both L and N; inlet switch is double-pole.
-- [ ] Unplugged, measure plug earth pin → coin door, each leg, both side rails, lockbar, plunger, both hinge leaves and the speaker/DMD panel: aim for ≤ 0.3 Ω each.
-- [ ] Lockbar: lift and refit it several times, re-measuring each time. If it is erratic, enlarge the bare contact patch on the clamp jaws — or accept the lockbar as unbonded, which is a legitimate choice.
-- [ ] Any part that will not come below 0.3 Ω: leave it out of the loop and join its two loop wires together, so the ring stays closed.
-- [ ] Because the bonding is a loop, one bad joint hides itself. Re-test the whole loop after any work that disturbs a bonding screw.
+- [ ] Inlet cover screwed down, both glands tight: a firm tug on the strip cord and on the PE feed moves nothing at the tabs. The strip's PE core and the PE feed sit on the 4.8 mm piggyback spade on the inlet's PE tab.
+- [ ] Unplugged, measure plug earth pin → coin door, each leg, lockbar, plunger, both hinge leaves and the speaker/DMD panel: aim for ≤ 0.3 Ω each.
+- [ ] Lockbar: lift and refit it several times, re-measuring each time. If it is erratic, enlarge the bare contact patch on the clamp jaws — or accept the lockbar as unbonded, which is a legitimate choice. (Done so far: powder coat filed off both hooks, and clamp → bar → clamp reads 0.1 Ω, leads included.)
+- [ ] Any part that will not come below 0.3 Ω: leave it out of its loop and join its two loop wires together, so the ring stays closed.
+- [ ] Because each bond is a loop, one bad joint hides itself. Test each loop on its own: lift its RETURN wire off the earth bar and measure bar → that wire's ring. Refit it, and re-test after any work that disturbs a bonding screw.
 - [ ] All blade fuses **removed**. Power up the PSUs alone and set V.ADJ (5.10-5.20 V / 12.0 V / 24.0 V at the fuse blocks).
 - [ ] With power off, check polarity at every LED load and continuity on every JST ribbon.
 - [ ] 330 Ω series resistor in each MX data line at the first LED.
@@ -551,7 +557,7 @@ documented and are assumptions. Check these before crimping:
    guide if it differs.
 7. **Motherboard thermistor header** name and location (`T_SENSOR` etc.), and
    the hub's port count.
-8. **Which metal parts can actually be bonded.** The lockbar, side rails, legs
+8. **Which metal parts can actually be bonded.** The lockbar, legs
    and speaker panel are powder coated, and neither the coin door's nor the leg
    bolts' finish is documented by the supplier. Measure first, then decide
    which parts stay in the loop.
