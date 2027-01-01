@@ -87,7 +87,7 @@ name = "Farnell"
 country = "Denmark"
 site = "https://dk.farnell.com/"
 shipping = "The shipping line below is what was paid."
-why = "The C14 inlet that is fitted in the cabinet and its fuse drawer, plus microswitches and M3 hardware from the same order."
+why = "The C14 inlet that is fitted in the cabinet and its fuse drawer, plus the coin return and coin door microswitches and their M3 hardware."
 
 [[vendors]]
 id = "marina"
@@ -138,7 +138,7 @@ country = "Germany"
 site = "https://www.pinball.center/en/"
 vat = 0.19
 shipping = "Ships worldwide; cost shown at checkout."
-why = "Complete flipper and pop-bumper assemblies for the real mechs, plus the coin door interlock switch. Prices from Filippo's real-mech parts list; check the shop before ordering."
+why = "Complete flipper and pop-bumper assemblies for the real mechs. Prices from Filippo's real-mech parts list; check the shop before ordering."
 
 [[vendors]]
 id = "smallcab"
@@ -548,14 +548,14 @@ vendor = "pu"
 group = "Coin door"
 name = "Leaf switch, single contact (coin return buttons → Coin 1 / Coin 2)"
 part = "Flipper Blattkontakt Schalter - Einzelkontakt"
-used_on = "02 (SW_COIN_1, SW_COIN_2)"
-need = "2"
+used_on = "Not used"
+need = "—"
 buy = 2
 priority = 2
 price_asis = 11.0
 purchased = true
 url = "https://pu-parts.com/flipper-blattkontakt-schalter-einzelkontakt"
-note = "Confirm it is normally open and suits your coin-return button mount before ordering."
+note = "Replaced by the D3V-163-1C5 microswitches from Farnell. Keep as spares."
 
 [[items]]
 vendor = "pu"
@@ -1250,13 +1250,13 @@ group = "Terminals and small parts"
 name = "Fully insulated receptacle 6.3 mm, 0.5–1.5 mm²"
 part = "VT IFSH-R-6,35"
 used_on = "02, 05 (switch and lamp-holder tabs)"
-need = "≈40"
+need = "≈48"
 buy = 40
 priority = 1
 price_asis = 0.21
 purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/flat_plug_sleeve_fully_insulated_width_6_35_mm_red-231371"
-note = "For the pinball buttons and lamp holders. The two arcade buttons use 4.8 mm tabs instead, listed under Arcade Express. The leaf switches may need solder."
+note = "About 8 short: 40 cover the pinball buttons and lamp holders, and the four coin and door microswitches need 2 each. Add 10 to the next Reichelt order. The two arcade buttons use 4.8 mm tabs instead, listed under Arcade Express. The leaf switches may need solder."
 
 [[items]]
 vendor = "reichelt"
@@ -1482,56 +1482,56 @@ vendor = "farnell"
 group = "Microswitches"
 name = "Microswitch, SPDT, 16 A, long lever"
 part = "D3V-163-1C5 (Farnell 2068245)"
-used_on = "Not assigned yet"
-need = "—"
+used_on = "02 (SW_COIN_1, SW_COIN_2)"
+need = "2"
 buy = 2
-priority = 3
+priority = 2
 price_dkk = 37.76
 purchased = true
-url = ""
-note = "No sheet uses it yet: fill in used_on, and the phase, once it has a job."
+url = "https://dk.farnell.com/aratas/d3v-163-1c5/microswitch-spdt-16a-long-lever/dp/2068245"
+note = "Coin return buttons → Coin 1 / Coin 2, on COM and NO. 6.3 mm tabs."
 
 [[items]]
 vendor = "farnell"
 group = "Microswitches"
 name = "Microswitch, V3 size, roller lever"
 part = "D3V-166-1C5 (Farnell 8774617)"
-used_on = "Not assigned yet"
-need = "—"
+used_on = "05 (INTERLOCK: Perspex lights); 02 (SW_DOOR: BRAIN door input, optional)"
+need = "2"
 buy = 2
 priority = 3
 price_dkk = 25.33
 purchased = true
-url = ""
-note = "No sheet uses it yet: fill in used_on, and the phase, once it has a job."
+url = "https://dk.farnell.com/omron-electronic-components/d3v-166-1c5/microswitch-v3-roller-lever/dp/8774617"
+note = "Side by side on one printed bracket on the coin door frame, each on COM and NC. 6.3 mm tabs."
 
 [[items]]
 vendor = "farnell"
 group = "Screws and nuts"
 name = "M3×20 pan-head screws, Pozidriv, zinc-plated, pack of 100"
 part = "M3 20 PRSTMC Z100 (Farnell 1419988)"
-used_on = "Not assigned yet"
-need = "—"
+used_on = "02, 05 (coin return and coin door microswitches)"
+need = "≈8"
 buy = 1
-priority = 3
+priority = 2
 price_dkk = 26.01
 purchased = true
 url = ""
-note = "General stock."
+note = "Two per microswitch; the rest is general stock."
 
 [[items]]
 vendor = "farnell"
 group = "Screws and nuts"
 name = "M3 lock nuts, steel, pack of 100"
 part = "M3- N5ST-Z100- (Farnell 1420431)"
-used_on = "Not assigned yet"
-need = "—"
+used_on = "02, 05 (coin return and coin door microswitches)"
+need = "≈8"
 buy = 1
-priority = 3
+priority = 2
 price_dkk = 25.74
 purchased = true
 url = ""
-note = "General stock, for the M3×20 screws."
+note = "For the M3×20 screws."
 
 [[items]]
 vendor = "farnell"
@@ -2044,20 +2044,6 @@ url = "https://www.pinball.center/en/3413-bumper-parts"
 note = "Order the six parts separately (Filippo's list: ring & rod 4.19, base 0.69, skirt 1.09, body 1.39, spring 0.49, cap 1.99 EUR); pick cap colours to suit the theme."
 
 [[items]]
-vendor = "pinballcenter"
-group = "Real mechs"
-name = "Coin door interlock switch, DPDT, E79-30A"
-part = "E79-30A"
-used_on = "05 (INTERLOCK: Perspex lights, optional BRAIN door input)"
-need = "1"
-buy = 1
-priority = 3
-price_asis = 5.12
-estimate = true
-url = "https://www.pinball.center/en/"
-note = "Mount with a printed bracket on the coin door frame."
-
-[[items]]
 vendor = "smallcab"
 group = "Real mechs"
 name = "Knocker assembly, Data East/Sega (with return spring)"
@@ -2167,6 +2153,15 @@ priority = 2
 url = "https://tukkaricz.s2.cdn-upgates.com/p/p68d2739422f46-ver-4-tukkari-dmd-bracket-vesa75x75mm-2.stl"
 
 [[prints]]
+name = "Coin return microswitch mount, 89 mm"
+source = "megaderek (Thingiverse 7279680, CoinDoorSwitch_89mm.stl)"
+used_on = "02 (SW_COIN_1, SW_COIN_2)"
+need = "2"
+priority = 2
+url = "https://www.thingiverse.com/thing:7279680"
+note = "Test-fitted in the coin door. The combined coin mech + reject switch print holds the switch in the same place and adds a coin channel; use it instead once it is test-fitted."
+
+[[prints]]
 name = "Lockbar Button Support (leaf switch + MX Button under the lockbar)"
 source = "Arnoz (Support_BT_Lockbar)"
 used_on = "02, 04 (Fire)"
@@ -2215,9 +2210,9 @@ priority = 3
 note = "Hold the 12 V COB strip inside the Perspex cover over the boards."
 
 [[prints]]
-name = "Coin door interlock switch bracket"
+name = "Coin door switch bracket, for two D3V-166-1C5 side by side"
 source = "Find or design one"
-used_on = "05 (INTERLOCK)"
+used_on = "05 (INTERLOCK), 02 (SW_DOOR)"
 need = "1"
 priority = 3
-note = "Mounts the E79-30A on the coin door frame."
+note = "Holds both switches on the coin door frame, so that the closing door presses the rollers only partway."
