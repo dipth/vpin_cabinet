@@ -7,11 +7,8 @@ metadata:
     return); the GND returns of each physical cluster meet in a WAGO splice with
     one wire back to the board's GND terminal.
   notes: >-
-    BUILD PHASES: phase 1 is the flipper and magna buttons, Start, Launch Ball,
-    Exit, the under-cab cluster (incl. the PC power button) and all four button
-    boards. Phase 2 adds Return, the tilt bob, the lockbar Fire button, the coin
-    switches with The BRAIN, and the POTAR plunger. Phase 3 adds the optional
-    coin door switch, together with the Perspex lights on sheet 05.<br/>
+    BUILD PHASES: everything here is phase 1, except the optional coin door
+    switch (SW_DOOR). It goes in with the Perspex lights on sheet 05, in phase 2.<br/>
     CABLE LANES: button leads, ribbons and the POTAR stay local at the front
     (lane 4, along the front wall, away from speaker and LED wiring). The PC power
     lead and the USB lead run in lane 3 (the centre floor tray). Cross other

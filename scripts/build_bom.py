@@ -58,27 +58,26 @@ PHASES = OrderedDict(
         (
             1,
             (
-                "Must have",
-                "Playable and safe: cabinet and legs, the playfield OLED, the Dude's Cab with the "
-                "flipper, Start, Launch Ball and Exit buttons, the inlet, strip and earth loop, "
-                "cooling, the cable trays, and the coin door and playfield glass that keep the cats out.",
+                "Playable",
+                "The playable cabinet: OLED, backglass and DMD, the Dude's Cab with every button, plunger, "
+                "tilt and coin door, SSF sound, mains and earthing, cooling, glass and trim.",
             ),
         ),
         (
             2,
             (
-                "Should have",
-                "The full experience: backglass and DMD screens, SSF sound, "
-                "plunger, tilt, coin switches with The BRAIN, and the Return button.",
+                "Lighting",
+                "Every light: HD backboard, strobes, MX Buttons, side, under-cab and backbox strips, "
+                "speaker rings, button lamps and Perspex lights, with the 5 V and 12 V supplies, their fuse "
+                "blocks and the BUNNY board that drives the lamps and strobes.",
             ),
         ),
         (
             3,
             (
-                "Later",
-                "The light show and the real mechs: Mean Well supplies, fuse blocks and BUNNY boards, "
-                "all addressable LEDs, button lamps, flippers, slings, pop bumpers, chimes, bells, "
-                "knocker and motors. Adding it doesn't mean rewiring phases 1–2.",
+                "Real mechs",
+                "Flippers, slings, pop bumpers, chimes, bells, knocker, gear motor and shaker, with the "
+                "24 V supply, its fuse block and the second BUNNY board.",
             ),
         ),
     ]
@@ -131,21 +130,35 @@ def main() -> None:
     subtotals = {vid: subtotal(items) for vid, items in by_vendor.items()}
     grand_total = sum(subtotals.values())
     item_count = sum(len(items) for items in by_vendor.values())
-    unpriced_total = sum(unpriced(items) for items in by_vendor.values())
+    unpriced_total = unpriced(data["items"])
     estimate_total = sum(
         i["total_eur"] for items in by_vendor.values() for i in items if i.get("estimate") and i["total_eur"]
     )
 
+    def remaining(items):
+        return subtotal([i for i in items if not i.get("purchased")])
+
     phase_cards = []
     for number, (label, blurb) in PHASES.items():
-        items = [i for i in data["items"] if i["priority"] == number]
-        flag = f' · {unpriced(items)} not priced' if unpriced(items) else ""
+        items = [i for i in data["items"] if i["phase"] == number]
+        total, left = subtotal(items), remaining(items)
+        missing = (
+            f'<span class="phase-missing">+ {lines(unpriced(items))} not priced yet</span>' if unpriced(items) else ""
+        )
         phase_cards.append(
             f"""
         <button type="button" class="phase-card p{number}" data-phase-filter="{number}" aria-pressed="false">
-          <span class="pill p{number}">{number} · {esc(label)}</span>
-          <span class="card-total">{dkk(subtotal(items) * rate)}</span>
-          <span class="card-meta">{eur(subtotal(items))} · {lines(len(items))}{flag} · <span data-phase-left="{number}"></span></span>
+          <span class="pill p{number}">Phase {number} · {esc(label)}</span>
+          <span class="phase-sums">
+            <span><span class="sum-label">Total expected</span>
+              <span class="card-total">{dkk(total * rate)}</span>
+              <span class="card-meta">{eur(total)}</span></span>
+            <span><span class="sum-label">Still to buy</span>
+              <span class="card-total" data-phase-left-kr="{number}">{dkk(left * rate)}</span>
+              <span class="card-meta" data-phase-left-eur="{number}">{eur(left)}</span></span>
+          </span>
+          {missing}
+          <span class="card-meta">{lines(len(items))} · <span data-phase-left="{number}"></span></span>
           <span class="phase-blurb">{esc(blurb)}</span>
         </button>"""
         )
@@ -167,25 +180,30 @@ def main() -> None:
         )
 
     sections = []
+    keys = set()
     for vid, vendor in vendors.items():
         items = by_vendor[vid]
         if not items:
             continue
         rows = []
         current_group = None
-        for index, item in enumerate(items):
+        for item in items:
             if item["group"] != current_group:
                 current_group = item["group"]
                 rows.append(f'<tr class="group"><th colspan="9">{esc(current_group)}</th></tr>')
-            key = f"{vid}-{index}-{item['part']}"
-            phase = item["priority"]
+            phase = item["phase"]
+            # No position in the key, so adding a line doesn't move saved ticks.
+            key = f"{vid}-{item['name']}-{phase}"
+            if key in keys:
+                raise SystemExit(f"Two items share vendor, name and phase: {key}")
+            keys.add(key)
             purchased = bool(item.get("purchased"))
             purchased_pill = '<span class="pill purchased">Purchased</span>' if purchased else ""
             flags = ""
             if item.get("note"):
                 flags += f'<p class="flag">{esc(item["note"])}</p>'
-            if item.get("priority_note"):
-                flags += f'<p class="flag phase-note">{esc(item["priority_note"])}</p>'
+            if item.get("phase_note"):
+                flags += f'<p class="flag phase-note">{esc(item["phase_note"])}</p>'
             name = esc(item["name"])
             link = f'<a href="{esc(item["url"])}" target="_blank" rel="noopener">{name}</a>' if item["url"] else f"<span class=\"nolink\">{name}</span>"
             if item["unit_eur"] is None:
@@ -198,12 +216,12 @@ def main() -> None:
                     f'<td class="num total">{eur(item["total_eur"])}</td>'
                     f'<td class="num total">{dkk(item["total_eur"] * rate)}</td>'
                 )
-                total_attr = f'{item["total_eur"]:.2f}'
+                total_attr = f"{item['total_eur']:.6f}"
             rows.append(
                 f"""
           <tr data-key="{esc(key)}" data-vendor="{esc(vid)}" data-total="{total_attr}" data-phase="{phase}" data-unpriced="{int(item["total_eur"] is None)}" data-purchased="{int(purchased)}">
             <td class="check"><input type="checkbox" aria-label="Bought: {name}"{" checked disabled" if purchased else ""}></td>
-            <td class="prio"><span class="pill p{phase}">{phase} · {esc(PHASES[phase][0])}</span>{purchased_pill}</td>
+            <td class="prio"><span class="pill p{phase}">Phase {phase} · {esc(PHASES[phase][0])}</span>{purchased_pill}</td>
             <td class="part">
               {link}
               <span class="pn">{esc(item["part"])}</span>
@@ -247,7 +265,7 @@ def main() -> None:
           <thead>
             <tr>
               <th class="check"><span class="sr">Bought</span></th>
-              <th>Priority</th>
+              <th>Phase</th>
               <th>Part</th>
               <th>Used for (sheet)</th>
               <th class="num">Need</th>
@@ -267,7 +285,7 @@ def main() -> None:
     prints = data.get("prints", [])
     print_rows = []
     for item in prints:
-        phase = item["priority"]
+        phase = item["phase"]
         name = esc(item["name"])
         link = f'<a href="{esc(item["url"])}" target="_blank" rel="noopener">{name}</a>' if item.get("url") else f'<span class="nolink">{name}</span>'
         flags = f'<p class="flag">{esc(item["note"])}</p>' if item.get("note") else ""
@@ -275,7 +293,7 @@ def main() -> None:
             f"""
           <tr data-print="{esc(item["name"])}" data-phase="{phase}">
             <td class="check"><input type="checkbox" aria-label="Printed: {name}"></td>
-            <td class="prio"><span class="pill p{phase}">{phase} · {esc(PHASES[phase][0])}</span></td>
+            <td class="prio"><span class="pill p{phase}">Phase {phase} · {esc(PHASES[phase][0])}</span></td>
             <td class="part">
               {link}
               <span class="pn">{esc(item["source"])}</span>
@@ -299,7 +317,7 @@ def main() -> None:
           <thead>
             <tr>
               <th class="check"><span class="sr">Printed</span></th>
-              <th>Priority</th>
+              <th>Phase</th>
               <th>Part</th>
               <th>Used for (sheet)</th>
               <th class="num">Qty</th>
@@ -402,6 +420,11 @@ def main() -> None:
     .phase-card:hover {{ border-color: var(--muted); }}
     .phase-card[aria-pressed="true"] {{ outline: 2px solid var(--ink); outline-offset: -1px; }}
     .phase-card .pill {{ align-self: flex-start; }}
+    .phase-sums {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }}
+    .phase-sums > span, .phase-sums .card-meta {{ display: flex; flex-direction: column; }}
+    .phase-sums .card-total {{ margin-top: 0; }}
+    .sum-label {{ font-size: .78rem; color: var(--muted); }}
+    .phase-missing {{ font-size: .82rem; font-weight: 600; color: var(--accent); }}
     .phase-blurb {{ font-size: .86rem; color: var(--muted); }}
     .pill {{ display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 700;
       white-space: nowrap; letter-spacing: .01em; }}
@@ -454,16 +477,17 @@ def main() -> None:
     quotes, DKK prices and estimates are used as written. Kroner use a rate of {rate} kr/€. Prices checked up to {esc(data["checked"])}; treat them as a snapshot.</p>
 
     <div class="totals">
-      <div><div class="big" id="grand">{dkk(grand_total * rate)}</div><div class="muted" id="grand-meta">{eur(grand_total)} · {item_count} lines · before remaining shipping</div></div>
-      <div><div class="big" id="remaining">{dkk(grand_total * rate)}</div><div class="muted">still to buy (tick rows as you order)</div></div>
+      <div><div class="muted" id="grand-label">Total expected, all phases</div><div class="big" id="grand">{dkk(grand_total * rate)}</div><div class="muted" id="grand-meta">{eur(grand_total)} · {item_count} lines</div></div>
+      <div><div class="muted">Still to buy</div><div class="big" id="remaining">{dkk(remaining(data["items"]) * rate)}</div><div class="muted" id="remaining-meta"></div></div>
     </div>
-    <p class="lede">Includes {dkk(estimate_total * rate)} of estimates (backglass, real mechs, toys). <strong>{unpriced_total} lines are not priced yet</strong> (the Amazon LED parts), so the real total is somewhat higher.</p>
+    <p class="lede">Bought lines count at the price paid. All phases together include {dkk(estimate_total * rate)} of rough estimates.
+    Lines without a price count as 0 kr, and shipping on orders still to place isn't included, so expect to pay somewhat more.</p>
 
     <section class="phases" aria-labelledby="phases-title">
       <div class="phases-head">
         <div>
-          <h2 id="phases-title">Priority</h2>
-          <p>Every line is tagged with the earliest phase that needs it. Pick a phase to see only its lines, per shop.</p>
+          <h2 id="phases-title">Phases</h2>
+          <p>Pick a phase to see only its lines and costs.</p>
         </div>
         <button type="button" class="show-all" data-phase-filter="all" aria-pressed="true">Show all phases</button>
       </div>
@@ -489,8 +513,9 @@ def main() -> None:
         <strong>Buy</strong> is the number of shop units (pack, reel or single part) to order, rounded up with sensible spares.</p>
         <p>Your own ticks are saved in this browser only. Rows marked <strong>Purchased</strong> come from
         <code>parts.toml</code> (<code>purchased = true</code>, with the price you paid), so they stay ticked everywhere.</p>
-        <p><strong>Priority</strong> is the earliest phase a line is needed in. Wire, terminals and splices shared
-        between phases are tagged with the earliest one, so buying phase by phase never leaves you short.</p>
+        <p><strong>Phase</strong>: every line belongs to exactly one phase, and the phase costs add up to the total.
+        Parts bought in several units for more than one phase have a line in each. A single reel or assortment that
+        phases share is counted in the earliest one.</p>
       </section>
       <section>
         <h2>Not in this list</h2>
@@ -502,7 +527,7 @@ def main() -> None:
   </div>
   <script>
     (function () {{
-      var STORE = "wiring-bom-bought";
+      var STORE = "wiring-bom-bought-2";
       var PRINT_STORE = "wiring-bom-printed";
       var PHASE_STORE = "wiring-bom-phase";
       var RATE = {rate};
@@ -525,7 +550,7 @@ def main() -> None:
       try {{ printed = JSON.parse(localStorage.getItem(PRINT_STORE) || "{{}}"); }} catch (e) {{ printed = {{}}; }}
 
       function update() {{
-        var total = 0, remaining = 0, lines = 0, perVendor = {{}}, phaseLeft = {{}};
+        var total = 0, remaining = 0, lines = 0, left = 0, unpriced = 0, perVendor = {{}}, phaseLeft = {{}}, phaseCost = {{}};
         rows.forEach(function (row) {{
           var box = row.querySelector("input");
           var vendor = row.dataset.vendor;
@@ -534,11 +559,14 @@ def main() -> None:
           var v = perVendor[vendor] = perVendor[vendor] || {{ total: 0, lines: 0, left: 0, unpriced: 0 }};
           row.classList.toggle("done", box.checked);
           row.hidden = !shown;
-          if (!box.checked) phaseLeft[row.dataset.phase] = (phaseLeft[row.dataset.phase] || 0) + 1;
+          if (!box.checked) {{
+            phaseLeft[row.dataset.phase] = (phaseLeft[row.dataset.phase] || 0) + 1;
+            phaseCost[row.dataset.phase] = (phaseCost[row.dataset.phase] || 0) + amount;
+          }}
           if (!shown) return;
-          total += amount; lines += 1;
+          total += amount; lines += 1; unpriced += parseInt(row.dataset.unpriced, 10);
           v.total += amount; v.lines += 1; v.unpriced += parseInt(row.dataset.unpriced, 10);
-          if (!box.checked) {{ remaining += amount; v.left += 1; }}
+          if (!box.checked) {{ remaining += amount; left += 1; v.left += 1; }}
         }});
 
         var printsShown = 0;
@@ -579,14 +607,23 @@ def main() -> None:
           var left = phaseLeft[el.dataset.phaseLeft] || 0;
           el.textContent = left === 0 ? "all bought" : left + " to buy";
         }});
+        all("[data-phase-left-kr]").forEach(function (el) {{
+          el.textContent = kr(phaseCost[el.dataset.phaseLeftKr] || 0);
+        }});
+        all("[data-phase-left-eur]").forEach(function (el) {{
+          el.textContent = eur(phaseCost[el.dataset.phaseLeftEur] || 0);
+        }});
         all("[data-phase-filter]").forEach(function (button) {{
           button.setAttribute("aria-pressed", String(button.dataset.phaseFilter === phase));
         }});
 
-        var scope = phase === "all" ? "" : "Phase " + phase + " (" + LABELS[phase] + ") · ";
+        document.getElementById("grand-label").textContent =
+          "Total expected, " + (phase === "all" ? "all phases" : "phase " + phase + " (" + LABELS[phase] + ")");
         document.getElementById("grand").textContent = kr(total);
-        document.getElementById("grand-meta").textContent = scope + eur(total) + " · " + plural(lines) + " · before remaining shipping";
+        document.getElementById("grand-meta").textContent =
+          eur(total) + " · " + plural(lines) + (unpriced ? " · " + unpriced + " not priced" : "");
         document.getElementById("remaining").textContent = kr(remaining);
+        document.getElementById("remaining-meta").textContent = eur(remaining) + " · " + plural(left);
       }}
 
       rows.forEach(function (row) {{
