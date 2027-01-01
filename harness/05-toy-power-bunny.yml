@@ -49,9 +49,11 @@ metadata:
     extensions. Lamp outputs use the "Leds" preset (PWM, so DOF can blink and
     fade them).<br/>
     PERSPEX LIGHTS: the add-on's 3D-printed mounts hold a 12 V COB strip inside
-    the Perspex cover over the boards. The coin door interlock switch powers it
-    only while the door is open (NC contacts close when the door opens). Its
-    second pole can feed The BRAIN's DOOR input (sheet 02).<br/>
+    the Perspex cover over the boards. The coin door light switch powers it
+    only while the door is open (NC contacts close when the door opens). A
+    second, identical switch on the same bracket feeds The BRAIN's DOOR input
+    (SW_DOOR, sheet 02). Keep their wires apart: this one switches 12 V from
+    the toy supply, the other is a dry contact to the Dude's Cab GND.<br/>
     REMOVABLE BACKBOX: the alarm bell and the knocker (sheet 09) connect
     through one 4-pin pluggable block on the backbox floor, X_BB_TOYS. No
     beacons: the backbox top stays clean.
@@ -153,10 +155,11 @@ connectors:
     subtype: at the alarm bell
 
   INTERLOCK:
-    type: Coin door interlock switch, DPDT (E79-30A)
-    subtype: "pressed = door shut. Pole 1 used here; pole 2 → The BRAIN DOOR (optional)"
+    type: Coin door light switch, SPDT (D3V-166-1C5)
+    subtype: "roller lever, 6.3 mm tabs. Pressed = door shut; COM-NC closes when the door opens"
     bgcolor: "#eeeeee"
-    pinlabels: [COM 1, NC 1, NO 1, COM 2, NC 2, NO 2]
+    pinlabels: [COM, NC, "NO"]
+    notes: Mount so the closing door presses the roller only partway, not down to the switch body.
   PERSPEX_LIGHTS:
     type: 12 V COB LED strip, cool white, cut to fit the two Perspex mounts
     subtype: under the real-mech Perspex cover (left + right)
@@ -418,8 +421,8 @@ connections:
   # --- Perspex lights, only while the coin door is open --------------------------------------
   - - FB_12V: [F7]
     - PW_PERSPEX: [1]
-    - INTERLOCK: [COM 1]
-  - - INTERLOCK: [NC 1]
+    - INTERLOCK: [COM]
+  - - INTERLOCK: [NC]
     - L_PERSPEX: [1]
     - PERSPEX_LIGHTS: [+]
   - - FB_12V: [NEG7]

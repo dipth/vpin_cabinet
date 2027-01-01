@@ -10,7 +10,8 @@ metadata:
     BUILD PHASES: phase 1 is the flipper and magna buttons, Start, Launch Ball,
     Exit, the under-cab cluster (incl. the PC power button) and all four button
     boards. Phase 2 adds Return, the tilt bob, the lockbar Fire button, the coin
-    switches with The BRAIN, and the POTAR plunger.<br/>
+    switches with The BRAIN, and the POTAR plunger. Phase 3 adds the optional
+    coin door switch, together with the Perspex lights on sheet 05.<br/>
     CABLE LANES: button leads, ribbons and the POTAR stay local at the front
     (lane 4, along the front wall, away from speaker and LED wiring). The PC power
     lead and the USB lead run in lane 3 (the centre floor tray). Cross other
@@ -28,6 +29,12 @@ metadata:
     BRAIN's NightM). Either select SPARE 3 as the Night Mode button, or move the
     SPARE 3 wire to the NightM screw terminal so it is in parallel with the BRAIN
     button. Both are electrically safe.<br/>
+    COIN DOOR SWITCH (optional): SW_DOOR closes The BRAIN's DOOR input to GND
+    while the door is open: COM and NC connect when the door releases the lever.
+    It is a dry contact on the Dude's Cab side and shares only the bracket with
+    the Perspex light switch on sheet 05. Never join the two switches' wires:
+    that one carries 12 V from the toy supply. Check in the configurator that
+    opening the door is what triggers the input.<br/>
     PC POWER: the under-cab PC button goes to the motherboard front-panel header,
     NOT to the Dude's Cab.<br/>
     UNDER-CAB BUTTONS ARE UNLIT: only their switches are wired. Remove the
@@ -143,12 +150,18 @@ connectors:
     type: Magna Save R button (clear, MX Button board)
   SW_COIN_1:
     <<: *microswitch
-    type: Coin door leaf switch, coin return button 1
-    subtype: leaf switch, normally open
+    type: Coin return button 1 microswitch (D3V-163-1C5)
+    subtype: "long lever, 6.3 mm tabs: COM / NO, NC unused"
   SW_COIN_2:
     <<: *microswitch
-    type: Coin door leaf switch, coin return button 2
-    subtype: leaf switch, normally open
+    type: Coin return button 2 microswitch (D3V-163-1C5)
+    subtype: "long lever, 6.3 mm tabs: COM / NO, NC unused"
+  SW_DOOR:
+    type: Coin door switch for The BRAIN (D3V-166-1C5, optional)
+    subtype: "roller lever, 6.3 mm tabs. Pressed = door shut; COM-NC closes when the door opens"
+    bgcolor: "#eeeeee"
+    pinlabels: [COM, NC, "NO"]
+    notes: Beside the Perspex light switch (INTERLOCK, sheet 05) on one printed bracket. The closing door should press the roller only partway.
   TILT_BOB:
     type: Tilt bob (plumb bob + ring)
     bgcolor: "#eeeeee"
@@ -275,6 +288,10 @@ cables:
   L_COIN_2:
     <<: *button_lead
     length: 0.6
+  L_DOOR:
+    <<: *button_lead
+    length: 0.5
+    notes: Leave slack so the coin door opens fully.
   L_TILT:
     <<: *button_lead
     length: 0.4
@@ -399,6 +416,11 @@ connections:
   - - BB_TILT: [TILT, GND]
     - L_TILT: [1-2]
     - TILT_BOB: [BOB / ROD, RING]
+
+  # --- Coin door switch, on The BRAIN's screw terminals (optional) ------------------------------
+  - - BRAIN: [J1 DOOR, J1 GND]
+    - L_DOOR: [1-2]
+    - SW_DOOR: [NC, COM]
 
   # --- RIGHT cluster + coin door ---------------------------------------------------------------
   - - BB_RIGHT: [GND]

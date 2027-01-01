@@ -56,7 +56,7 @@ Tooling notes:
 | File | Contents |
 | --- | --- |
 | `01-mains-power.yml` | Wall → switched/fused C14 inlet → master/slave strip → displays, PC, amp, and the 5 V / 12 V / 24 V Mean Wells, each on its own switched outlet. The inlet sits under a printed cover with cable glands and feeds the earth bar. |
-| `02-inputs.yml` | Super Dude's Cab inputs: 4 Button Boards, all buttons (incl. front Return / Exit), lockbar Fire, under-cab cluster, coin door leaf switches, tilt bob, The BRAIN, POTAR plunger, PC power button, USB. |
+| `02-inputs.yml` | Super Dude's Cab inputs: 4 Button Boards, all buttons (incl. front Return / Exit), lockbar Fire, under-cab cluster, coin return and coin door microswitches, tilt bob, The BRAIN, POTAR plunger, PC power button, USB. |
 | `03-playfield-leds.yml` | One 5 V supply → 12-way fuse block → 6× HD 16x16 backboard panels and the left/right zones (MX Flash + side strip). MX OUT 1-5. LED ground reference. |
 | `04-cabinet-backbox-leds.yml` | Same 5 V block: MX Button chain (flippers, magnas, Fire), under-cab U-run, backbox speaker rings and behind-backbox inverted U. MX OUT 6-8. |
 | `05-toy-power-bunny.yml` | 12 V and 24 V Mean Wells and fuse blocks, the two BUNNY boards, and the 12 V toys: button lamps, gear motor, shaker motor, alarm bell, Perspex lights on the coin door interlock. |
@@ -95,7 +95,7 @@ start.
 | --- | --- | --- |
 | **1 · Must have** | A playable, safe cabinet on the OLED: flipper and magna buttons, Start, Launch Ball, Exit, the under-cab cluster with the PC power button, cooling, the mains inlet and strip, both earth loops, all cable trays, and the coin door and playfield glass (they keep the cats out of the cabinet and off the OLED) | 01 (inlet, strip, earth bar), 02 (most inputs), 07 (fans), 08 |
 | **2 · Should have** | The full experience: backglass and DMD, SSF sound, the plunger, tilt, Fire, Return, and the coin switches with The BRAIN | 02 (the rest), 06, 07 (thermistor) |
-| **3 · Later** | The light show and the real mechs: the three Mean Well supplies and fuse blocks, both BUNNY boards, HD backboard, MX Flash, side, under-cab and backbox strips, speaker rings, MX Buttons, button lamps, flippers, slings, pop bumpers, chimes, bells, knocker, motors and trim | 01 (PSU cords), 03, 04, 05, 09 |
+| **3 · Later** | The light show and the real mechs: the three Mean Well supplies and fuse blocks, both BUNNY boards, HD backboard, MX Flash, side, under-cab and backbox strips, speaker rings, MX Buttons, button lamps, flippers, slings, pop bumpers, chimes, bells, knocker, motors and trim | 01 (PSU cords), 02 (optional coin door switch), 03, 04, 05, 09 |
 
 Things to know when building in phases:
 - **Sound before phase 2:** set Windows' audio output to the OLED, so tables play
