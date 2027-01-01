@@ -1,4 +1,4 @@
-"""Cover for the inside of a Schurter 6765 C14 inlet, with cable-gland holes.
+"""Cover for the inside of a Schurter DD11 C14 inlet, with cable-gland holes.
 
 Prints open side down (ears on the bed), no supports. z = 0 is the cabinet panel.
 Seen from the top in the slicer you are looking at the panel from inside the cabinet:
@@ -105,7 +105,7 @@ def check():
 if __name__ == "__main__":
     check()
     m = build()
-    out = Path(__file__).parent / f"C14 Cover Schurter 6765 - {POWER}+{EARTH} glands - roof, side ears.stl"
+    out = Path(__file__).parent / f"C14 Cover Schurter DD11 - {POWER}+{EARTH} glands.stl"
     m.export(out)
     print(out.name, "watertight" if m.is_watertight else "NOT watertight",
           "size", np.round(m.extents, 1))

@@ -82,6 +82,14 @@ shipping = "€9.95 up to 10 kg, €14.95 up to 20 kg. Bought in phases: the pha
 why = "All the power, mains and wiring parts, plus the fans, fan hub and 12 V button lamps, at distributor prices in one parcel. Links go to the Danish store (prices incl. 25 % moms)."
 
 [[vendors]]
+id = "farnell"
+name = "Farnell"
+country = "Denmark"
+site = "https://dk.farnell.com/"
+shipping = "The shipping line below is what was paid; it covered other parts in the same order too."
+why = "The C14 inlet that is fitted in the cabinet, and its fuse drawer."
+
+[[vendors]]
 id = "marina"
 name = "Marina-Shop"
 country = "Germany"
@@ -858,14 +866,15 @@ vendor = "reichelt"
 group = "Mains (230 V)"
 name = "Schurter 6765 C14 inlet, 2-pole switch, fuse holder for 1-2 fuses, 10 A, screw-on"
 part = "SCH GSW6765 (Schurter 4304.6087)"
-used_on = "01 (X_INLET)"
-need = "1"
+used_on = "Not fitted"
+need = "0"
 buy = 1
 priority = 1
 price_asis = 9.61
 purchased = true
 url = "https://www.reichelt.com/dk/en/shop/product/rack-mount_connector_with_switch_fuse_holder_snap-in-440457"
-note = "Replaces the Schurter KM (out of stock), and is the better fit anyway: it screws on from the front instead of snapping into a thin panel. Screw holes are 40 mm apart like Tukkari's cut-out, but it needs a 27.2 x 58.2 mm hole, so extend Tukkari's ~48 mm cut-out by ~10 mm; the 50 x 65 mm flange covers it. Fuse holder built in: fit a T8A in both L and N. 4.8 mm tabs. Reichelt's title says snap-in; Schurter's datasheet says screw-on."
+note = "Bought but not fitted: the Schurter DD11 from Farnell is in the cabinet instead. This one needs Tukkari's ~48 mm cut-out extended to 58.2 mm."
+
 [[items]]
 vendor = "reichelt"
 group = "Mains (230 V)"
@@ -1435,6 +1444,52 @@ price_asis = 9.95
 purchased = true
 url = ""
 note = "As paid, incl. 25 % VAT. The phase 3 parts will be a second Reichelt order with its own shipping."
+
+# ---------------------------------------------------------------------------
+# Farnell
+# ---------------------------------------------------------------------------
+
+[[items]]
+vendor = "farnell"
+group = "Mains (230 V)"
+name = "Schurter DD11 C14 inlet, 2-pole switch, 2-pole fuse holder, 10 A"
+part = "Schurter DD11.0121.1110 (Farnell 2080309)"
+used_on = "01 (X_INLET)"
+need = "1"
+buy = 1
+priority = 1
+price_dkk = 176.83
+purchased = true
+url = ""
+note = "The inlet fitted in the cabinet. Its 47 x 27 mm body suits Tukkari's ~48 x 28 mm cut-out. 4.8 mm tabs. The fuse drawer is a separate part."
+
+[[items]]
+vendor = "farnell"
+group = "Mains (230 V)"
+name = "Schurter fuse drawer, 2-pole, fingergrip, 5×20 mm"
+part = "Schurter 4301.1401 (Farnell 1144906)"
+used_on = "01 (X_INLET)"
+need = "1"
+buy = 1
+priority = 1
+price_dkk = 52.6
+purchased = true
+url = ""
+note = "Goes into the DD11 inlet. Fit a T8A in both L and N."
+
+[[items]]
+vendor = "farnell"
+group = "Shipping"
+name = "Shipping, paid order"
+part = "Standard delivery"
+used_on = "Delivery"
+need = "1"
+buy = 1
+priority = 1
+price_dkk = 112.5
+purchased = true
+url = ""
+note = "90 kr + 25 % moms, as invoiced."
 
 # ---------------------------------------------------------------------------
 # Marina-Shop / Alphacool
@@ -2031,12 +2086,12 @@ url = "https://www.pinballatelier.com/en/over"
 # ---------------------------------------------------------------------------
 
 [[prints]]
-name = "C14 inlet cover with cable glands (Schurter 6765)"
+name = "C14 inlet cover with cable glands (Schurter DD11)"
 source = "Your own design (3d-prints/c14_cover_glands.py)"
 used_on = "01 (X_INLET)"
 need = "1"
 priority = 1
-note = "Covers the inlet's 230 V tabs. The strip cord enters through an M20 gland and the PE feed to the earth bar leaves through an M12 gland (both from the Gorffy gland kit). Both glands are in the roof, with 40 mm clear under them for the piggyback, receptacles and wire bends (CLEAR_H in the script). Print it open side down without supports, then cut the 0.4 mm skin out of each gland hole. Needs a 4.8 mm piggyback spade for the PE tab."
+note = "Covers the inlet's 230 V tabs. The strip cord enters through an M20 gland and the PE feed to the earth bar leaves through an M12 gland (both from the Gorffy gland kit). Both glands are in the roof, with 40 mm clear under them for the piggyback, receptacles and wire bends (CLEAR_H in the script). Print it open side down without supports, then cut the 0.4 mm skin out of each gland hole. Printed and test-fitted. Needs a 4.8 mm piggyback spade for the PE tab."
 
 [[prints]]
 name = "Support button: holds the MX Button behind a cabinet flipper button"
