@@ -74,45 +74,42 @@ up in several per-sheet BOMs, so don't add those BOMs together blindly.
 electronics, power and wiring, LEDs, cooling, audio and displays. Only the PC,
 tools and parts you already own (HDMI/DisplayPort cables, USB-A → USB-C) are
 left out. It is grouped by shop, with links, quantities, and prices in both EUR
-and DKK. You can tick rows off as you order, and filter it to one build phase.
+and DKK. You can tick rows off as you order and filter it to one build phase.
+Each phase shows its total expected cost and what is still to buy.
 
 - **Source of truth:** `bom/parts.toml` is the one shopping list for the build.
   Change parts or quantities there, not in a separate spreadsheet.
 - **Price basis:** shop prices are converted to incl. Danish 25 % moms; quotes
   (the cabinet), DKK prices and estimates are used as written. Estimates and
   not-yet-priced lines are flagged.
-- **Priority:** every line is tagged with the earliest build phase that needs
-  it (see below).
+- **Phase:** every line belongs to exactly one build phase (see below), set by
+  `phase` in `parts.toml`.
 - **Data:** edit `bom/parts.toml` and rebuild.
 
 ## Build phases
 
-You can play after phase 1. Each later phase adds on without rewiring what's
-already in, because the trays, lanes and earth loop go in complete from the
-start.
+Each phase adds on without rewiring what's already in, because the trays, lanes
+and earth loops went in complete from the start.
 
 | Phase | What it gets you | Sheets |
 | --- | --- | --- |
-| **1 · Must have** | A playable, safe cabinet on the OLED: flipper and magna buttons, Start, Launch Ball, Exit, the under-cab cluster with the PC power button, cooling, the mains inlet and strip, both earth loops, all cable trays, and the coin door and playfield glass (they keep the cats out of the cabinet and off the OLED) | 01 (inlet, strip, earth bar), 02 (most inputs), 07 (fans), 08 |
-| **2 · Should have** | The full experience: backglass and DMD, SSF sound, the plunger, tilt, Fire, Return, and the coin switches with The BRAIN | 02 (the rest), 06, 07 (thermistor) |
-| **3 · Later** | The light show and the real mechs: the three Mean Well supplies and fuse blocks, both BUNNY boards, HD backboard, MX Flash, side, under-cab and backbox strips, speaker rings, MX Buttons, button lamps, flippers, slings, pop bumpers, chimes, bells, knocker, motors and trim | 01 (PSU cords), 02 (optional coin door switch), 03, 04, 05, 09 |
+| **1 · Playable** | The playable cabinet: OLED, backglass and DMD, all buttons, plunger, tilt, coin door with The BRAIN, SSF sound, cooling, the mains inlet and strip, both earth loops, all cable trays, glass and trim | 01 (inlet, strip, earth bar), 02, 06, 07, 08 |
+| **2 · Lighting** | Every light: HD backboard, MX Flash, MX Buttons, side, under-cab and backbox strips, speaker rings, button lamps and Perspex lights, with the 5 V and 12 V supplies, their fuse blocks and BUNNY 2 | 01 (5 V and 12 V cords), 02 (optional coin door switch), 03, 04, 05 (12 V supply, lamps, Perspex lights) |
+| **3 · Real mechs** | Flippers, slings, pop bumpers, chimes, bells, knocker, gear motor and shaker, with the 24 V supply, its fuse block and BUNNY 1 | 01 (24 V cord), 05 (24 V supply, motors, alarm bell), 09 |
 
 Things to know when building in phases:
-- **Sound before phase 2:** set Windows' audio output to the OLED, so tables play
-  through its speakers over HDMI.
-- **No backglass or DMD yet:** VPX can show the score display on the playfield
-  screen for most tables.
-- **Earth loops:** until the shooter is fitted, close its gap in the cabinet loop with a
-  WAGO 221-413, the same way as for an omitted part.
-- **Fans:** until the phase 2 thermistor is in, run the fan curve from the CPU
+- **Costs:** the phase costs add up to the build total. Parts bought in several
+  units for more than one phase have a line in each. A single reel or assortment
+  that phases share is counted in the earliest one.
+- **Fans:** until the thermistor is in, run the fan curve from the CPU
   temperature.
-- **Phase 3 power:** the three Mean Well cords plug into the strip's free
-  SWITCHED 1-3 outlets. Nothing in phases 1–2 needs a Mean Well supply: the
-  Dude's Cab runs from USB and the SSF amp has its own brick.
+- **Power:** the Mean Well cords plug into the strip's free outlets: SWITCHED 1
+  (5 V) and 2 (12 V) in phase 2, SWITCHED 3 (24 V) in phase 3.
+- **Button lamps need 12 V and a BUNNY**, so phase 2 includes the 12 V supply and
+  BUNNY 2. Run the Dude's Cab ribbon straight to BUNNY 2 and keep its DIP address
+  at 2; BUNNY 1 goes in between them in phase 3.
 - **The real-mech add-on is phase 1**, because its board shelf replaces the
-  Tukkari shelf that holds the Dude's Cab. Its mechs can wait for phase 3.
-- **Shared parts:** wire, terminals and splices used in several phases are tagged
-  with the earliest one, so buying phase by phase never leaves you short.
+  Tukkari shelf that holds the Dude's Cab. Its mechs are phase 3.
 
 ## System overview
 

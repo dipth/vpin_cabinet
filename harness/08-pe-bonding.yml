@@ -14,8 +14,7 @@ metadata:
     backbox loop then becomes two spurs from the bar to the hinges, and the
     cabinet loop is untouched and stays a closed loop. Re-test the backbox loop
     after refitting the backbox.<br/>
-    BUILD PHASES: build the whole loop in phase 1. Until the shooter goes in
-    (phase 2), close its gap with a WAGO 221-413, as for an omitted part.<br/>
+    BUILD PHASE 1 (playable): everything on this sheet.<br/>
     CABLE LANE: the earth loop carries no signal and may share any tray.<br/>
     NOT IN THE LOOP: the Mean Well cases are earthed through their own cords
     (FG terminal, sheet 01). The real-mech flippers, bumpers, chimes, bells and

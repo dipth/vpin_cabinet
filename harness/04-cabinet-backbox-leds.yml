@@ -13,8 +13,8 @@ metadata:
     and X_BB_REAR (XT60, socket on the cabinet side, so no live pins are exposed)
     and X_BB_DATA (JST-SM 3-pin). Label the two XT60s; swapping them is harmless
     but confusing. The splices stay in the backbox with the rest of its wiring.<br/>
-    BUILD PHASE 3 (later): nothing on this sheet is needed to play. The Dude's
-    Cab outputs used here can stay unconnected until then.<br/>
+    BUILD PHASE 2 (lighting): everything on this sheet. Until then the Dude's
+    Cab outputs used here can stay unconnected.<br/>
     CABLE LANE 2a: everything on this sheet runs in the right-wall floor tray
     (5 V + LED data). The left-hand under-cab feed crosses the cabinet along the
     underside of the rear bumper-row brace.<br/>

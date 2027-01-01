@@ -6,8 +6,8 @@ metadata:
     the cabinet (motherboard T_SENSOR header + BIOS fan curve, or the free
     "Fan Control" app).
   notes: >-
-    BUILD PHASES: fans, hub and extensions are phase 1. The thermistor is phase
-    2: until it's fitted, drive the fan curve from the CPU temperature.<br/>
+    BUILD PHASE 1 (playable): everything on this sheet. Until the thermistor is
+    fitted, drive the fan curve from the CPU temperature.<br/>
     CABLE LANE 3: the front fan's extension and the thermistor lead run in lane
     3; the two rear fans are right behind the PC.<br/>
     WHY THE PC DRIVES THE FANS: the PWM speed wire is referenced to PC ground.

@@ -12,8 +12,8 @@ metadata:
     the DMD's USB-C power cable are moulded cables that unplug at the monitors; keep the
     DMD's USB-C charger in the cabinet so only its thin cable crosses.<br/>
     BUILD PHASES: the inlet, its printed cover, strip, earth bar and moulded cords are
-    phase 1. The three Mean Well PSUs and their cords are phase 3: until then
-    SWITCHED 1-3 stay free.<br/>
+    phase 1. The 5 V and 12 V Mean Wells and their cords are phase 2 (SWITCHED
+    1-2), the 24 V one is phase 3 (SWITCHED 3). Outlets stay free until then.<br/>
     DENMARK: 230 V / 50 Hz. Wall socket must be on an HPFI/RCD-protected
     circuit (standard in DK). Danish type K and Schuko type F plugs are
     reversible, so L and N are NOT guaranteed: the inlet switch MUST be

@@ -7,8 +7,12 @@ metadata:
     BUNNY 2 drives the 12 V toys on this sheet: the four button lamps, the gear
     motor, the shaker motor and the alarm bell.
   notes: >-
-    BUILD PHASE 3 (later): nothing on this sheet is needed to play. The Dude's
-    Cab outputs used here can stay unconnected until then.<br/>
+    BUILD PHASES: phase 2 (lighting) is the 12 V supply and fuse block, BUNNY 2,
+    the button lamps (F3) and the Perspex lights with their switch (F7). Phase 3
+    (real mechs) adds the 24 V supply and fuse block, BOND_TOY, BUNNY 1, the
+    motors and the alarm bell. In phase 2, run the Dude's Cab ribbon straight to
+    BUNNY 2's DATA IN and keep its DIP address at 2; BUNNY 1 goes in between in
+    phase 3.<br/>
     CABLE LANE 2b (toy power): the left-wall floor tray, crossing to the right
     side along the underside of the front bumper-row brace. Twist each toy's
     pair. Keep toy leads out of the LED data bundle (lane 2a, right wall) and

@@ -7,8 +7,8 @@ metadata:
     at both ends); sheet 04 uses F9-F12. Data comes from Super Dude's Cab
     MX OUT 1-5.
   notes: >-
-    BUILD PHASE 3 (later): nothing on this sheet is needed to play. The Dude's
-    Cab outputs used here can stay unconnected until then.<br/>
+    BUILD PHASE 2 (lighting): everything on this sheet. Until then the Dude's
+    Cab outputs used here can stay unconnected.<br/>
     CABLE LANE 2 (5 V + LED data): the right-wall floor tray, up the rear-right
     corner to the backboard, and across to the left side along the underside of
     the rear bumper-row brace.<br/>
@@ -41,7 +41,9 @@ metadata:
     FUSES PROTECT WIRE, CAPS MANAGE LOAD: every fuse is sized to its wire and
     above its group's full-white draw, so a configurator reset or firmware
     update that loses the caps never blows a fuse.<br/>
-    SIDE STRIPS: cut on an LED boundary to fit the side rail, and fed at BOTH
+    SIDE STRIPS: each side is a 1 m strip plus a ~0.3 m piece, soldered pad to
+    pad (+5V, DATA, GND) with the data arrows pointing the same way.<br/>
+    SIDE STRIP FEED: cut on an LED boundary to fit the side rail, and fed at BOTH
     ends: a 1.5 mm2 pair runs inside the profile from the zone splice to the
     front pads. Fed from one end, James' 144 LED/m strips dimmed or cut out at
     the far end on full white. Full white on a 1.3 m strip is ~11.2 A; the zone
