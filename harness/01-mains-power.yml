@@ -62,11 +62,11 @@ connectors:
       holes stay 40 mm apart).<br/>
       Fuses: T8A H (slow-blow, ceramic, 250 V) 5x20 mm in BOTH L and N, since
       Danish plugs are reversible.<br/>
-      COVER: a printed cover screws over the back of the inlet (3d prints/misc,
-      c14_cover_glands.py). The strip cord enters through an M20 gland and the
-      PE feed leaves through an M12 gland; the glands are the strain relief.
-      Set the cover's inside depth from the real inlet + receptacles before
-      printing.<br/>
+      COVER: a printed cover screws over the back of the inlet (model in
+      3d-prints/). The strip cord enters through an M20 gland and the PE feed
+      leaves through an M12 gland, both in its roof; the glands are the strain
+      relief. It keeps 40 mm clear under the glands for the piggyback,
+      receptacles and wire bends.<br/>
       PE TAB: a 4.8 mm piggyback spade carries two wires, the strip cord's PE
       core and the feed to the earth bar.
     additional_components:

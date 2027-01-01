@@ -41,6 +41,8 @@ Tooling notes:
   Without it WireViz fails with *"There is no layout engine support for dot"*.
 - `harness/_common.yml` holds shared options and YAML anchors (part templates).
   It is prepended to every sheet with `wireviz --prepend`.
+- `3d-prints/` holds the printed inlet cover: the STL and the Python script that
+  generates it.
 - `scripts/routing.py` holds component positions and computes the routed cable
   lengths (`python scripts/routing.py --apply`); see *Cable routing*.
 - `scripts/build_3d.py` turns the same positions and paths into

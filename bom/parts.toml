@@ -2032,11 +2032,11 @@ url = "https://www.pinballatelier.com/en/over"
 
 [[prints]]
 name = "C14 inlet cover with cable glands (Schurter 6765)"
-source = "Your own design (3d prints/misc/c14_cover_glands.py)"
+source = "Your own design (3d-prints/c14_cover_glands.py)"
 used_on = "01 (X_INLET)"
 need = "1"
 priority = 1
-note = "Covers the inlet's 230 V tabs. The strip cord enters through an M20 gland and the PE feed to the earth bar leaves through an M12 gland (both from the Gorffy gland kit). Before printing, set its inside depth (INNER_H) to the inlet plus receptacles plus about 15 mm. Needs a 4.8 mm piggyback spade for the PE tab."
+note = "Covers the inlet's 230 V tabs. The strip cord enters through an M20 gland and the PE feed to the earth bar leaves through an M12 gland (both from the Gorffy gland kit). Both glands are in the roof, with 40 mm clear under them for the piggyback, receptacles and wire bends (CLEAR_H in the script). Print it open side down without supports, then cut the 0.4 mm skin out of each gland hole. Needs a 4.8 mm piggyback spade for the PE tab."
 
 [[prints]]
 name = "Support button: holds the MX Button behind a cabinet flipper button"
