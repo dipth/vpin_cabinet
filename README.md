@@ -57,9 +57,9 @@ Tooling notes:
 | --- | --- |
 | `01-mains-power.yml` | Wall → switched/fused C14 inlet → master/slave strip → displays, PC, amp, and the 5 V / 12 V / 24 V Mean Wells, each on its own switched outlet. The inlet sits under a printed cover with cable glands and feeds the earth bar. |
 | `02-inputs.yml` | Super Dude's Cab inputs: 4 Button Boards, all buttons (incl. front Return / Exit), lockbar Fire, under-cab cluster, coin return and coin door microswitches, tilt bob, The BRAIN, POTAR plunger, PC power button, USB. |
-| `03-playfield-leds.yml` | One 5 V supply → 12-way fuse block → 6× HD 16x16 backboard panels and the left/right zones (MX Flash + side strip). MX OUT 1-5. LED ground reference. |
+| `03-playfield-leds.yml` | One 5 V supply → 12-way fuse block → 6× HD 16x16 backboard panels and the left and right side strips. MX OUT 1-5. LED ground reference. |
 | `04-cabinet-backbox-leds.yml` | Same 5 V block: MX Button chain (flippers, magnas, Fire), under-cab U-run, backbox speaker rings and behind-backbox inverted U. MX OUT 6-8. |
-| `05-toy-power-bunny.yml` | 12 V and 24 V Mean Wells and fuse blocks, the two BUNNY boards, and the 12 V toys: button lamps, gear motor, shaker motor, alarm bell, Perspex lights on the coin door interlock. |
+| `05-toy-power-bunny.yml` | 12 V and 24 V Mean Wells and fuse blocks, the two BUNNY boards, and the 12 V toys: button lamps, strobes, gear motor, shaker motor, alarm bell, Perspex lights on the coin door interlock. |
 | `06-audio-video-usb.yml` | GPU → OLED / backglass / DMD, USB 7.1 sound card → CSD SSF amp → 4 exciters, shaker, backbox speakers, subwoofer. |
 | `07-cooling.yml` | 3× PWM fans on a SATA-powered hub, speed set by the motherboard from a thermistor inside the cabinet. |
 | `08-pe-bonding.yml` | The protective-earth loops: a cabinet loop (coin door, 4 legs, lockbar clamps, plunger) and a backbox loop (hinges, speaker/DMD panel). Verify-or-omit per part. |
@@ -94,7 +94,7 @@ and earth loops went in complete from the start.
 | Phase | What it gets you | Sheets |
 | --- | --- | --- |
 | **1 · Playable** | The playable cabinet: OLED, backglass and DMD, all buttons, plunger, tilt, coin door with The BRAIN, SSF sound, cooling, the mains inlet and strip, both earth loops, all cable trays, glass and trim | 01 (inlet, strip, earth bar), 02, 06, 07, 08 |
-| **2 · Lighting** | Every light: HD backboard, MX Flash, MX Buttons, side, under-cab and backbox strips, speaker rings, button lamps and Perspex lights, with the 5 V and 12 V supplies, their fuse blocks and BUNNY 2 | 01 (5 V and 12 V cords), 02 (optional coin door switch), 03, 04, 05 (12 V supply, lamps, Perspex lights) |
+| **2 · Lighting** | Every light: HD backboard, strobes, MX Buttons, side, under-cab and backbox strips, speaker rings, button lamps and Perspex lights, with the 5 V and 12 V supplies, their fuse blocks and BUNNY 2 | 01 (5 V and 12 V cords), 02 (optional coin door switch), 03, 04, 05 (12 V supply, lamps, strobes, Perspex lights) |
 | **3 · Real mechs** | Flippers, slings, pop bumpers, chimes, bells, knocker, gear motor and shaker, with the 24 V supply, its fuse block and BUNNY 1 | 01 (24 V cord), 05 (24 V supply, motors, alarm bell), 09 |
 
 Things to know when building in phases:
@@ -105,7 +105,7 @@ Things to know when building in phases:
   temperature.
 - **Power:** the Mean Well cords plug into the strip's free outlets: SWITCHED 1
   (5 V) and 2 (12 V) in phase 2, SWITCHED 3 (24 V) in phase 3.
-- **Button lamps need 12 V and a BUNNY**, so phase 2 includes the 12 V supply and
+- **Button lamps and strobes need 12 V and a BUNNY**, so phase 2 includes the 12 V supply and
   BUNNY 2. Run the Dude's Cab ribbon straight to BUNNY 2 and keep its DIP address
   at 2; BUNNY 1 goes in between them in phase 3.
 - **The real-mech add-on is phase 1**, because its board shelf replaces the
@@ -122,7 +122,7 @@ flowchart LR
   STRIP -- always on --> BG[32in backglass]
   STRIP -- switched --> DMD
   STRIP -- switched --> AMPPSU[24V amp PSU] --> AMP[CSD SSF amp]
-  STRIP -- switched --> PSU5[5V 60A PSU] --> FB5[5V fuse block] --> ALED[HD panels, strips,<br/>MX Flash, MX Buttons, rings]
+  STRIP -- switched --> PSU5[5V 60A PSU] --> FB5[5V fuse block] --> ALED[HD panels, strips,<br/>MX Buttons, rings]
   STRIP -- switched --> PSU12[12V 26.7A PSU] --> FB12[12V fuse block] --> TOYS12[Lamps, gear motor, shaker,<br/>alarm bell]
   STRIP -- switched --> PSU24[24V 21A PSU] --> FB24[24V fuse block] --> COILS[Flippers, slings, bumpers,<br/>chimes, bells, knocker]
   PC -- USB --> SDC[Super Dude's Cab]
@@ -222,8 +222,8 @@ LED brightness caps and the coil settings before fitting a larger fuse.
 | Rail | PSU | Fuse | Load | Worst case |
 | --- | --- | --- | --- | --- |
 | 5 V | RSP-320-5 (60 A) | F1-F6 10 A | HD panels 1-6 (one fuse each) | 55.5 A at full white. Cap brightness ~40% |
-| | | F7 15 A | Left zone: MX Flash L + side strip L (~1.3 m, fed at both ends) | 11.4 A |
-| | | F8 15 A | Right zone: MX Flash R + side strip R (~1.3 m, fed at both ends) | 11.4 A |
+| | | F7 15 A | Side strip L (~1.3 m, fed at both ends) | 11.2 A |
+| | | F8 15 A | Side strip R (~1.3 m, fed at both ends) | 11.2 A |
 | | | F9 2 A | MX Button chain (5 boards) | 1.2 A |
 | | | F10 15 A | Under-cab U-run (~3.0 m, ~180 LEDs) | 10.8 A |
 | | | F11 7.5 A | Backbox speaker rings | 4.8 A |
@@ -234,7 +234,8 @@ LED brightness caps and the coil settings before fitting a larger fuse.
 | | | F5 10 A | Shaker motor, via a ~7 V step-down converter | starts ~6 A |
 | | | F6 7.5 A | Backbox: alarm bell | ~2 A |
 | | | F7 2 A | Perspex lights (coin door interlock) | < 1 A |
-| | | F8-F12 | spare | |
+| | | F8 2 A | Two DTG strobes at the HD matrix (one BUNNY output) | 0.5 A |
+| | | F9-F12 | spare | |
 | 24 V | RSP-500-24 (21 A) | F1 10 A | Both flippers | ~6 A pulse each, then ~0.6 A PWM hold |
 | | | F2 10 A | Both slingshots | ~6 A pulses |
 | | | F3 / F4 10 A | Front / rear pop-bumper row | ~6 A pulses |
@@ -244,8 +245,8 @@ LED brightness caps and the coil settings before fitting a larger fuse.
 | 24 V audio | CSD amp brick (12 A) | internal | SSF amplifier | |
 
 Every toy and coil is also fused on its own BUNNY output (5×20 mm slow-blow:
-2.5 A for coils, 4 A for the knocker, 5 A for the motors, 1-2 A for lamps and
-the bell). The blade fuse at the block protects the wire; the BUNNY fuse protects
+2.5 A for coils, 4 A for the knocker, 5 A for the motors, 1-2 A for lamps,
+strobes and the bell). The blade fuse at the block protects the wire; the BUNNY fuse protects
 the toy and the MOSFET. Each BUNNY carries up to 40 A in total.
 
 One RSP-320-5 now feeds **every** addressable LED, as in James' build. That only
@@ -302,7 +303,7 @@ braces, each with a clear acrylic shield on top:
 | Rear bumper row, near the backbox | 550 × 82 mm | Three pop bumpers |
 
 All coils run on 24 V and are switched by BUNNY 1; the 12 V toys (gear motor,
-shaker motor, alarm bell, button lamps) are on BUNNY 2. The chime unit
+shaker motor, alarm bell, strobes, button lamps) are on BUNNY 2. The chime unit
 sits on the right wall, the two shell bells on the rear wall between the fans,
 and the knocker on its side in the backbox (it is too shallow for an upright
 knocker; the Data East one has a return spring for this).
@@ -464,7 +465,7 @@ lengths change):
 - **Right wall, upper right:** gear motor, in front of the 5 V supply.
 - **Right wall, middle:** chime unit.
 - **Front:** button boards, The BRAIN, tilt bob, shooter, front intake fan.
-- **Top of the playfield, rear end:** backboard and flashers.
+- **Top of the playfield, rear end:** HD backboard with a strobe at each edge.
 
 LED runs:
 - **Side strips:** fed at both ends, with a 1.5 mm² pair inside the profile to
@@ -547,7 +548,7 @@ documented and are assumptions. Check these before crimping:
 3. **Brain1 / Brain2 JST split**: assumed to follow the BRAIN screw-terminal
    order (CAL BT … ROM EXIT / ROM- … VOL+). The BRAIN plugs straight in, so this
    only matters if you wire in parallel.
-4. **MX Button / MX Flash / HD panel connectors**: assumed 3-pin +5V/DATA/GND
+4. **MX Button / HD panel connectors**: assumed 3-pin +5V/DATA/GND
    plugs and pads.
 5. **BUNNY terminal names and fuse sizes**, and that every output switches
    the low side (Arnoz's manual says so). Also that your button lamp holders
@@ -580,8 +581,8 @@ documented and are assumptions. Check these before crimping:
 
 ## Future toys
 
-- BUNNY 2 outputs 10-16 are free (7 outputs, up to 8 A each), and the 12 V fuse
-  block has F8-F12 spare: room for strobes, a topper blower, coin door lamps or
+- BUNNY 2 outputs 9-16 are free (8 outputs, up to 8 A each), and the 12 V fuse
+  block has F9-F12 spare: room for a topper blower, coin door lamps or
   a second gear motor.
 - BUNNY 1 is fully used by the 24 V coils. More coils need a third BUNNY,
   chained from BUNNY 2's `DATA OUT` (DIP address 3), and a free circuit on a

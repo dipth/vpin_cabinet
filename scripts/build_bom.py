@@ -67,9 +67,9 @@ PHASES = OrderedDict(
             2,
             (
                 "Lighting",
-                "Every light: HD backboard, MX Flash, MX Buttons, side, under-cab and backbox strips, "
+                "Every light: HD backboard, strobes, MX Buttons, side, under-cab and backbox strips, "
                 "speaker rings, button lamps and Perspex lights, with the 5 V and 12 V supplies, their fuse "
-                "blocks and the BUNNY board that drives the lamps.",
+                "blocks and the BUNNY board that drives the lamps and strobes.",
             ),
         ),
         (
