@@ -86,8 +86,8 @@ id = "farnell"
 name = "Farnell"
 country = "Denmark"
 site = "https://dk.farnell.com/"
-shipping = "The shipping line below is what was paid; it covered other parts in the same order too."
-why = "The C14 inlet that is fitted in the cabinet, and its fuse drawer."
+shipping = "The shipping line below is what was paid."
+why = "The C14 inlet that is fitted in the cabinet and its fuse drawer, plus microswitches and M3 hardware from the same order."
 
 [[vendors]]
 id = "marina"
@@ -1476,6 +1476,62 @@ price_dkk = 52.6
 purchased = true
 url = ""
 note = "Goes into the DD11 inlet. Fit a T8A in both L and N."
+
+[[items]]
+vendor = "farnell"
+group = "Microswitches"
+name = "Microswitch, SPDT, 16 A, long lever"
+part = "D3V-163-1C5 (Farnell 2068245)"
+used_on = "Not assigned yet"
+need = "—"
+buy = 2
+priority = 3
+price_dkk = 37.76
+purchased = true
+url = ""
+note = "No sheet uses it yet: fill in used_on, and the phase, once it has a job."
+
+[[items]]
+vendor = "farnell"
+group = "Microswitches"
+name = "Microswitch, V3 size, roller lever"
+part = "D3V-166-1C5 (Farnell 8774617)"
+used_on = "Not assigned yet"
+need = "—"
+buy = 2
+priority = 3
+price_dkk = 25.33
+purchased = true
+url = ""
+note = "No sheet uses it yet: fill in used_on, and the phase, once it has a job."
+
+[[items]]
+vendor = "farnell"
+group = "Screws and nuts"
+name = "M3×20 pan-head screws, Pozidriv, zinc-plated, pack of 100"
+part = "M3 20 PRSTMC Z100 (Farnell 1419988)"
+used_on = "Not assigned yet"
+need = "—"
+buy = 1
+priority = 3
+price_dkk = 26.01
+purchased = true
+url = ""
+note = "General stock."
+
+[[items]]
+vendor = "farnell"
+group = "Screws and nuts"
+name = "M3 lock nuts, steel, pack of 100"
+part = "M3- N5ST-Z100- (Farnell 1420431)"
+used_on = "Not assigned yet"
+need = "—"
+buy = 1
+priority = 3
+price_dkk = 25.74
+purchased = true
+url = ""
+note = "General stock, for the M3×20 screws."
 
 [[items]]
 vendor = "farnell"
